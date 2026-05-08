@@ -1,0 +1,23 @@
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+
+[[redirects]]
+  from = "/snack"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/strategy"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/hire-ben"
+  to = "https://bencampbell.netlify.app"
+  status = 302

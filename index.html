@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Strategy Snack Machine — Free Content Strategy Generator</title>
+<meta name="description" content="Need to post content for your business but don’t know where to start? Strategy Snack Machine gives you content pillars, post ideas, hooks, CTAs, recurring series, and one quick-win post. Free." />
+<link rel="canonical" href="/" />
+
+<!-- Social share preview -->
+<meta property="og:title" content="Strategy Snack Machine — Free Content Strategy Generator" />
+<meta property="og:description" content="Need to post content for your business but don’t know where to start? Get content pillars, post ideas, hooks, CTAs, recurring series, and one quick-win post. Free." />
+<meta property="og:image" content="/strategy-snack-og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Strategy Snack Machine" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Strategy Snack Machine — Free Content Strategy Generator" />
+<meta name="twitter:description" content="Free strategy snack. Zero agency invoice. Get pillars, ideas, hooks, CTAs, series, and one quick-win post." />
+<meta name="twitter:image" content="/strategy-snack-og.png" />
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --black: #0a0a0a; --white: #fafaf7; --cream: #fff9f5;
+  --yellow: #FFE135; --fuchsia: #FF2D78; --cyan: #00E5D4; --lime: #BFFF00;
+  --border: 2.5px solid #0a0a0a; --shadow: 4px 4px 0px #0a0a0a;
+}
+body { font-family: 'Space Grotesk', sans-serif; background: var(--cream); color: var(--black); }
+#app { min-height: 600px; }
+.page { display: none; } .page.active { display: block; }
+.header-bar { background: var(--black); color: var(--yellow); padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 3px solid var(--yellow); }
+.header-bar .logo { font-size: 19px; font-weight: 900; letter-spacing: -0.04em; text-transform: uppercase; white-space: nowrap; display:flex; gap:3px; align-items:baseline; }
+.logo-strategy { color: var(--yellow); }
+.logo-snack { color: var(--yellow); }
+.logo-machine { color: var(--fuchsia); }
+.logo-word { display:inline-block; }
+.header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.header-link { font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; color: var(--black); background: var(--cyan); border: 2px solid var(--yellow); padding: 5px 8px; text-decoration: none; box-shadow: 2px 2px 0 var(--fuchsia); }
+.header-link:hover { background: var(--yellow); box-shadow: 2px 2px 0 var(--cyan); }
+.header-bar .badge { font-size: 9px; font-weight: 900; text-transform: uppercase; background: var(--yellow); color: var(--black); padding: 4px 7px; }
+.tool-intro { background: var(--yellow); border-bottom: 3px solid var(--black); padding: 12px 18px; }
+.tool-intro-inner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.6fr; gap: 18px; align-items: center; }
+.tool-intro strong { font-size: 16px; font-weight: 900; text-transform: uppercase; letter-spacing: -.03em; line-height: .95; }
+.tool-intro span { font-size: 13px; font-weight: 800; color: #111; line-height: 1.35; }
+.form-wrap { padding: 18px 20px 28px; max-width: 1180px; margin: 0 auto; }
+.form-shell { display:grid; grid-template-columns:minmax(0, 1.9fr) 320px; gap:22px; align-items:start; }
+.form-main { min-width:0; }
+.side-rail { display:flex; flex-direction:column; gap:14px; position:sticky; top:14px; }
+.rail-card { border:var(--border); background:var(--white); box-shadow:var(--shadow); padding:14px; }
+.rail-card.dark { background:var(--black); color:var(--white); }
+.rail-kicker { display:inline-block; font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:.1em; background:var(--yellow); color:var(--black); padding:3px 7px; border:2px solid var(--black); margin-bottom:8px; }
+.rail-card.dark .rail-kicker { border-color:var(--yellow); }
+.rail-card h3 { font-size:20px; line-height:.95; text-transform:uppercase; letter-spacing:-.04em; margin-bottom:8px; }
+.rail-card p, .rail-card li { font-size:12px; font-weight:800; line-height:1.45; color:inherit; }
+.rail-card ul { list-style:none; display:flex; flex-direction:column; gap:7px; margin-top:6px; }
+.rail-card li::before { content:'→ '; font-weight:900; color:var(--fuchsia); }
+.guru-quote { background:var(--cyan); }
+.guru-quote p { font-size:15px; line-height:1.2; text-transform:uppercase; letter-spacing:-.02em; font-weight:900; }
+.guru-quote small { display:block; margin-top:8px; font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:.08em; }
+.portfolio-mini { display:inline-block; margin-top:10px; background:var(--fuchsia); color:var(--white); border:2px solid var(--black); box-shadow:3px 3px 0 var(--black); padding:8px 10px; font-size:11px; font-weight:900; text-transform:uppercase; letter-spacing:.06em; text-decoration:none; }
+.form-title { font-size: 26px; font-weight: 900; text-transform: uppercase; line-height: 0.9; letter-spacing: -0.03em; margin-bottom: 6px; }
+.form-sub { font-size: 13px; color: #333; font-weight: 800; margin-bottom: 12px; max-width: 660px; line-height: 1.45; }
+.micro-proof { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 16px; }
+.micro-proof span { font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:.06em; border:2px solid var(--black); background:var(--white); padding:4px 8px; box-shadow:2px 2px 0 var(--black); }
+.agency-warning { border: var(--border); background: var(--black); color: var(--white); padding: 10px 12px; margin-bottom: 14px; box-shadow: var(--shadow); }
+.agency-warning strong { color: var(--yellow); text-transform: uppercase; font-size: 12px; letter-spacing: .08em; }
+.agency-warning p { margin-top: 4px; font-size: 12px; line-height: 1.45; font-weight: 700; color: #f1f1e8; }
+.save-note { font-size: 11px; color:#666; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; text-align:center; margin-top: 12px; }
+@media(max-width:900px){.form-shell{grid-template-columns:1fr}.side-rail{position:static}.tool-intro-inner{grid-template-columns:1fr}.form-wrap{max-width:780px}.tool-intro strong{font-size:clamp(20px,4.8vw,34px);max-width:920px}.tool-intro span{max-width:920px}}
+@media(max-width:580px){.header-bar{align-items:flex-start}.header-actions{gap:6px}.header-bar .badge{display:none}.tool-intro-inner{display:block}.tool-intro span{display:block;margin-top:5px}.form-title{font-size:24px}.header-bar .logo{font-size:16px;gap:2px}.side-rail{display:none}}
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media(max-width:580px){.form-grid{grid-template-columns:1fr;}}
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field.full { grid-column: 1/-1; }
+label { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; }
+input,textarea,select { border: var(--border); background: var(--white); padding: 10px 12px; font-size: 13px; font-weight: 600; font-family: inherit; color: var(--black); outline: none; transition: box-shadow 0.15s; border-radius: 0; -webkit-appearance: none; }
+input:focus,textarea:focus,select:focus { box-shadow: 3px 3px 0 var(--fuchsia); border-color: var(--fuchsia); }
+textarea { resize: vertical; min-height: 72px; }
+.chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; border: 2px solid var(--black); padding: 5px 10px; cursor: pointer; background: var(--white); transition: all 0.12s; user-select: none; }
+.chip:hover { background: var(--yellow); }
+.chip.selected { background: var(--black); color: var(--yellow); }
+.btn-primary { display: block; width: 100%; padding: 14px; font-size: 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; background: var(--fuchsia); color: var(--white); border: var(--border); cursor: pointer; font-family: inherit; box-shadow: var(--shadow); transition: all 0.12s; margin-top: 20px; }
+.btn-primary:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--black); }
+.btn-primary:active { transform: translate(2px,2px); box-shadow: 0 0 0 var(--black); }
+.btn-sm { display: inline-block; padding: 6px 12px; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; border: 2px solid var(--black); cursor: pointer; font-family: inherit; background: var(--white); transition: all 0.12s; }
+.btn-sm:hover { background: var(--yellow); }
+.btn-sm.fuchsia { background: var(--fuchsia); color: var(--white); }
+.btn-sm.cyan { background: var(--cyan); color: var(--black); }
+.btn-sm.lime { background: var(--lime); color: var(--black); }
+.results-wrap { padding: 16px; max-width: 900px; margin: 0 auto; }
+.results-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; padding-bottom: 14px; border-bottom: var(--border); }
+.results-toolbar .title { font-size: 20px; font-weight: 900; text-transform: uppercase; flex: 1; min-width: 200px; }
+.bento { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media(max-width:600px){.bento{grid-template-columns:1fr;}}
+.quick-win-bar { grid-column: 1/-1; background: var(--yellow); border: var(--border); box-shadow: var(--shadow); padding: 14px 16px; }
+.qw-label { font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.1em; background: var(--black); color: var(--yellow); display: inline-block; padding: 3px 8px; margin-bottom: 6px; }
+.qw-text { font-size: 14px; font-weight: 700; line-height: 1.45; }
+.pillar-card { background: var(--white); border: var(--border); padding: 14px; position: relative; }
+.pillar-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+.pillar-card.c0::before{background:var(--fuchsia);} .pillar-card.c1::before{background:var(--cyan);} .pillar-card.c2::before{background:var(--yellow);} .pillar-card.c3::before{background:var(--lime);} .pillar-card.c4::before{background:#FF8C42;}
+.pillar-num { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.1em; color: #888; margin-bottom: 4px; }
+.pillar-name { font-size: 18px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; line-height: 1; margin-bottom: 6px; }
+.pillar-desc { font-size: 12px; font-weight: 600; color: #444; line-height: 1.5; margin-bottom: 10px; border-left: 3px solid #ccc; padding-left: 8px; }
+.pillar-card.c0 .pillar-desc{border-color:var(--fuchsia);} .pillar-card.c1 .pillar-desc{border-color:var(--cyan);} .pillar-card.c2 .pillar-desc{border-color:var(--yellow);} .pillar-card.c3 .pillar-desc{border-color:var(--lime);} .pillar-card.c4 .pillar-desc{border-color:#FF8C42;}
+.section-lbl { font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.12em; color: #999; margin: 8px 0 4px; }
+.idea-list { list-style: none; }
+.idea-list li { font-size: 12px; font-weight: 600; padding: 5px 0; border-bottom: 1px dashed #ddd; line-height: 1.35; }
+.idea-list li::before { content: '→ '; font-weight: 900; color: #bbb; }
+.idea-list li:last-child { border: none; }
+.hook-box { background: var(--black); color: var(--yellow); padding: 8px 10px; font-size: 11px; font-weight: 700; line-height: 1.4; font-style: italic; margin: 6px 0; }
+.meta-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
+.platform-tag { font-size: 10px; font-weight: 900; text-transform: uppercase; background: var(--black); color: var(--white); padding: 2px 7px; }
+.rhythm-tag { font-size: 10px; font-weight: 700; color: #666; }
+.series-wrap { grid-column: 1/-1; background: #1a0a2e; border: var(--border); padding: 14px; }
+.series-wrap .s-label { font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.1em; color: var(--cyan); margin-bottom: 10px; }
+.series-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); padding: 10px 12px; margin-bottom: 8px; }
+.series-card:last-child{margin-bottom:0;}
+.series-card .s-name { font-size: 13px; font-weight: 900; text-transform: uppercase; color: var(--white); margin-bottom: 3px; }
+.series-card .s-desc { font-size: 11px; color: rgba(255,255,255,0.65); line-height: 1.45; }
+.hire-card { grid-column: 1/-1; background: var(--fuchsia); color: var(--white); border: var(--border); box-shadow: var(--shadow); padding: 16px; }
+.hire-card .h-label { display:inline-block; background: var(--black); color: var(--yellow); font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:.1em; padding:3px 8px; margin-bottom:8px; }
+.hire-card h3 { font-size:22px; line-height:.95; text-transform:uppercase; letter-spacing:-.03em; margin-bottom:7px; }
+.hire-card p { font-size:13px; font-weight:800; line-height:1.45; max-width:680px; margin-bottom:10px; }
+.hire-card a { display:inline-block; background: var(--yellow); color: var(--black); border:2px solid var(--black); padding:8px 12px; font-size:11px; font-weight:900; text-transform:uppercase; letter-spacing:.06em; text-decoration:none; box-shadow:3px 3px 0 var(--black); }
+.hire-card a:hover { background: var(--cyan); }
+.toast { position: fixed; bottom: 16px; right: 16px; background: var(--black); color: var(--lime); font-size: 12px; font-weight: 900; text-transform: uppercase; padding: 8px 14px; border: 2px solid var(--lime); z-index: 999; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+.toast.show { opacity: 1; }
+.loading-screen { padding: 40px 20px; text-align: center; }
+.l-label { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.1em; color: var(--fuchsia); margin-bottom: 12px; }
+.loading-bar-wrap { border: var(--border); height: 18px; margin: 0 auto 16px; max-width: 300px; overflow: hidden; }
+.loading-bar { height: 100%; background: var(--fuchsia); width: 0%; transition: width 0.1s linear; }
+.loading-text { font-size: 22px; font-weight: 900; text-transform: uppercase; line-height: 1; }
+
+.share-card { grid-column: 1/-1; background: var(--black); color: var(--white); border: var(--border); box-shadow: var(--shadow); padding: 14px; display:grid; grid-template-columns: 1.4fr .9fr; gap:12px; align-items:center; }
+.share-card h3 { font-size:20px; line-height:.95; text-transform:uppercase; letter-spacing:-.03em; margin-bottom:6px; color:var(--yellow); }
+.share-card p { font-size:12px; font-weight:800; line-height:1.45; color:rgba(255,255,255,.78); }
+.share-actions { display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; }
+.share-actions .btn-sm { background:var(--white); color:var(--black); }
+.share-actions .btn-sm:hover { background:var(--cyan); }
+.share-actions .btn-sm.fuchsia:hover { background:var(--fuchsia); color:var(--white); }
+.lead-form-card { margin:18px auto 10px; background:var(--yellow); border:var(--border); box-shadow:var(--shadow); padding:16px; }
+.lead-form-card h3 { font-size:24px; line-height:.92; text-transform:uppercase; letter-spacing:-.04em; margin-bottom:7px; }
+.lead-form-card p { font-size:13px; font-weight:800; line-height:1.45; max-width:740px; margin-bottom:12px; }
+.lead-form-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.lead-form-grid .full { grid-column:1/-1; }
+.lead-form-card textarea { min-height:90px; }
+.form-success { display:none; margin-top:10px; background:var(--black); color:var(--lime); border:2px solid var(--black); padding:10px; font-size:12px; font-weight:900; text-transform:uppercase; }
+.form-success.show { display:block; }
+
+/* Buffer affiliate card - rail */
+.buffer-rail-card { background: #283F3E; border: var(--border); box-shadow: var(--shadow); padding: 14px; color: #fff; }
+.buffer-rail-card .rail-kicker { background: #B0EC9C; color: #283F3E; border-color: #283F3E; font-size:9px; }
+.buffer-rail-card h3 { font-size:17px; line-height:.95; text-transform:uppercase; letter-spacing:-.03em; margin-bottom:6px; color:#F1F1E9; }
+.buffer-rail-card p { font-size:11px; font-weight:700; line-height:1.45; color:rgba(241,241,233,.82); margin-bottom:10px; }
+.buffer-rail-link { display:inline-block; background: #B0EC9C; color: #283F3E; border:2px solid #283F3E; box-shadow:3px 3px 0 rgba(0,0,0,.4); padding:8px 11px; font-size:11px; font-weight:900; text-transform:uppercase; letter-spacing:.06em; text-decoration:none; margin-bottom:6px; }
+.buffer-rail-link:hover { background: #9EEAE2; }
+.buffer-rail-disc { display:block; font-size:9px; font-weight:700; color:rgba(241,241,233,.5); text-transform:uppercase; letter-spacing:.05em; margin-top:4px; }
+/* Buffer bento card */
+.buffer-bento-card { grid-column:1/-1; background:#283F3E; border:var(--border); box-shadow:var(--shadow); padding:18px; display:grid; grid-template-columns:1fr auto; gap:16px; align-items:center; }
+.buffer-bento-card .b-inner { display:flex; flex-direction:column; gap:8px; }
+.buffer-bento-label { display:inline-block; background:#B0EC9C; color:#283F3E; font-size:9px; font-weight:900; text-transform:uppercase; letter-spacing:.12em; padding:3px 8px; align-self:flex-start; border:1.5px solid rgba(0,0,0,.15); }
+.buffer-bento-card h3 { font-size:22px; line-height:.92; text-transform:uppercase; letter-spacing:-.04em; color:#F1F1E9; margin:0; }
+.buffer-bento-card p { font-size:12px; font-weight:700; line-height:1.5; color:rgba(241,241,233,.78); max-width:560px; margin:0; }
+.buffer-bento-pts { list-style:none; display:flex; flex-wrap:wrap; gap:6px; }
+.buffer-bento-pts li { font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:.05em; background:rgba(176,236,156,.15); color:#B0EC9C; border:1px solid rgba(176,236,156,.3); padding:3px 8px; }
+.buffer-bento-cta { display:flex; flex-direction:column; align-items:flex-end; gap:8px; }
+.buffer-bento-link { display:inline-block; background:#B0EC9C; color:#283F3E; border:2px solid rgba(0,0,0,.2); box-shadow:4px 4px 0 rgba(0,0,0,.25); padding:12px 16px; font-size:12px; font-weight:900; text-transform:uppercase; letter-spacing:.07em; text-decoration:none; white-space:nowrap; text-align:center; }
+.buffer-bento-link:hover { background:#9EEAE2; transform:translate(-2px,-2px); box-shadow:6px 6px 0 rgba(0,0,0,.25); }
+.buffer-bento-disc { font-size:9px; font-weight:700; color:rgba(241,241,233,.45); text-transform:uppercase; letter-spacing:.05em; text-align:right; max-width:160px; line-height:1.4; }
+@media(max-width:600px){.buffer-bento-card{grid-template-columns:1fr}.buffer-bento-cta{align-items:flex-start}.buffer-bento-disc{text-align:left}}
+@media(max-width:680px){.share-card{grid-template-columns:1fr}.share-actions{justify-content:flex-start}.lead-form-grid{grid-template-columns:1fr}.lead-form-grid .full{grid-column:auto}}
+
+
+/* ── FIRST-VISIT START SCREEN ── */
+.start-screen { padding: 22px 18px 32px; }
+.start-wrap { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.15fr) 360px; gap: 22px; align-items: stretch; }
+.start-card { background: var(--yellow); border: var(--border); box-shadow: var(--shadow); padding: clamp(18px, 4vw, 34px); display:flex; flex-direction:column; justify-content:space-between; min-height: 430px; }
+.start-kicker { display:inline-block; align-self:flex-start; background:var(--black); color:var(--yellow); border:2px solid var(--black); padding:5px 9px; font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:.1em; margin-bottom:18px; }
+.start-card h1 { font-size: clamp(44px, 8vw, 86px); line-height:.82; letter-spacing:-.07em; text-transform:uppercase; max-width: 780px; margin: 0 0 14px; }
+.start-card p { max-width: 720px; font-size: clamp(15px, 2vw, 20px); line-height:1.28; font-weight:900; }
+.start-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; align-items:center; }
+.start-primary { border: var(--border); background:var(--fuchsia); color:var(--white); box-shadow:var(--shadow); padding:13px 18px; font-size:14px; font-weight:900; text-transform:uppercase; letter-spacing:.06em; cursor:pointer; font-family:inherit; }
+.start-primary:hover { transform: translate(-2px,-2px); box-shadow:6px 6px 0 var(--black); }
+.start-secondary { border:2px solid var(--black); background:var(--white); color:var(--black); padding:11px 14px; font-size:11px; font-weight:900; text-transform:uppercase; letter-spacing:.06em; cursor:pointer; font-family:inherit; }
+.start-secondary:hover { background:var(--cyan); }
+.start-side { display:flex; flex-direction:column; gap:14px; }
+.start-machine { background:var(--black); border:var(--border); box-shadow:var(--shadow); padding:16px; min-height:270px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.start-machine img { width:min(100%, 260px); height:auto; display:block; filter: drop-shadow(5px 5px 0 rgba(255,45,120,.55)); }
+.start-list { background:var(--white); border:var(--border); box-shadow:var(--shadow); padding:16px; }
+.start-list h2 { font-size:20px; line-height:.92; text-transform:uppercase; letter-spacing:-.04em; margin-bottom:10px; }
+.start-list ul { list-style:none; display:grid; gap:8px; }
+.start-list li { font-size:12px; font-weight:900; line-height:1.25; }
+.start-list li::before { content:'→ '; color:var(--fuchsia); }
+.start-note { margin-top:10px; font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:.07em; color:#333; }
+@media(max-width:850px){ .start-wrap{grid-template-columns:1fr}.start-card{min-height:auto}.start-side{grid-template-columns:1fr 1fr; display:grid}.start-machine{min-height:220px}.start-machine img{max-height:210px; width:auto;} }
+@media(max-width:580px){ .start-screen{padding:14px 12px 24px}.start-card{padding:18px}.start-card h1{font-size:43px}.start-card p{font-size:15px}.start-actions{display:grid}.start-primary,.start-secondary{width:100%}.start-side{display:flex}.start-machine{min-height:210px}.start-list h2{font-size:18px} }
+
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+</head>
+<body>
+<div id="app">
+  <div class="header-bar">
+    <div class="logo"><span class="logo-word logo-strategy">Strategy</span><span class="logo-word logo-snack">Snack</span><span class="logo-word logo-machine">Machine</span></div>
+    <div class="header-actions">
+      <a class="header-link" href="https://bencampbell.netlify.app" target="_blank" rel="noopener">Built by Ben ↗</a>
+      <div class="badge">Free Strategy Snack</div>
+    </div>
+  </div>
+  <div class="tool-intro"><div class="tool-intro-inner"><strong>Need to post content for your business but don’t know where to start? I got you.</strong><span>Answer a few prompts and get content pillars, post ideas, hooks, CTAs, recurring series, and one post you can publish today. Don’t pay an agency for the first draft — use the snack, then hire Ben when you need the full meal.</span></div></div>
+
+
+
+  <div id="page-start" class="page active">
+    <section class="start-screen" aria-labelledby="startTitle">
+      <div class="start-wrap">
+        <div class="start-card">
+          <div>
+            <div class="start-kicker">Free Strategy Snack</div>
+            <h1 id="startTitle">Need social content ideas? I got you.</h1>
+            <p>Answer a few quick prompts and get a practical starting strategy for what to post, why it matters, and how to turn it into actual content.</p>
+          </div>
+          <div>
+            <div class="start-actions">
+              <button class="start-primary" type="button" onclick="enterSnackMachine()">Feed the Machine →</button>
+              <button class="start-secondary" type="button" onclick="enterSnackMachine()">Skip the intro</button>
+            </div>
+            <div class="start-note">No login. No API. No agency invoice hiding in the bushes.</div>
+          </div>
+        </div>
+        <aside class="start-side" aria-label="What this tool gives you">
+          <div class="start-machine"><img src="strategy-snack-machine-sticker.png" alt="Strategy Snack Machine vending machine illustration" /></div>
+          <div class="start-list">
+            <h2>What comes out</h2>
+            <ul>
+              <li>5 content pillars</li>
+              <li>25 post ideas</li>
+              <li>Hooks + CTA suggestions</li>
+              <li>Recurring series ideas</li>
+              <li>One quick-win post you can publish today</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <div id="page-form" class="page">
+    <div class="form-wrap">
+      <div class="form-shell">
+        <main class="form-main">
+      <div class="form-title">Feed the Machine.<br>Get a Strategy.</div>
+      <div class="form-sub">A free content pillar generator for creators, founders, small businesses, and overworked people who just need the internet to stop asking them to post “value.”</div>
+      <div class="micro-proof"><span>No API</span><span>No login</span><span>No agency invoice</span><span>Actually useful</span></div>
+      <div class="agency-warning"><strong>Work in marketing? Go away. Kidding. Mostly.</strong><p>This is for people who need a fast starting point. It gives you a practical content strategy snack. If you need the full meal — positioning, campaigns, social systems, creative direction — that’s where Ben comes in.</p></div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Brand / Creator Name</label>
+          <input type="text" id="f-brand" placeholder="e.g. Maria Chen, TechWave" />
+        </div>
+        <div class="field">
+          <label>Industry Category</label>
+          <select id="f-industry">
+            <option value="">Select industry...</option>
+            <option value="fitness">Fitness & Wellness</option>
+            <option value="food">Food & Beverage</option>
+            <option value="saas">SaaS / Tech</option>
+            <option value="realestate">Real Estate</option>
+            <option value="creative">Creative Services (Design, Photo, Video)</option>
+            <option value="ecommerce">E-Commerce / Product Brand</option>
+            <option value="coaching">Coaching & Consulting</option>
+            <option value="finance">Finance & Money</option>
+            <option value="education">Education & Courses</option>
+            <option value="nonprofit">Nonprofit / Mission-Driven</option>
+            <option value="entertainment">Entertainment / Media</option>
+            <option value="localbiz">Local Business / Brick & Mortar</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Target Audience</label>
+          <input type="text" id="f-audience" placeholder="e.g. busy moms, early-stage founders" />
+        </div>
+        <div class="field">
+          <label>Product / Service / Offer</label>
+          <input type="text" id="f-offer" placeholder="e.g. 1:1 coaching, meal kits, SaaS tool" />
+        </div>
+        <div class="field">
+          <label>Brand Tone</label>
+          <select id="f-tone">
+            <option value="">Select tone...</option>
+            <option value="bold">Bold & Direct</option>
+            <option value="playful">Playful & Fun</option>
+            <option value="expert">Expert & Authoritative</option>
+            <option value="warm">Warm & Relatable</option>
+            <option value="edgy">Edgy & Provocative</option>
+            <option value="professional">Professional & Polished</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Main Goal</label>
+          <select id="f-goal">
+            <option value="">Select goal...</option>
+            <option value="grow">Grow Audience</option>
+            <option value="sales">Drive Sales</option>
+            <option value="trust">Build Trust</option>
+            <option value="educate">Educate</option>
+            <option value="hired">Get Hired</option>
+            <option value="launch">Launch Product</option>
+            <option value="event">Promote Event</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label>Platforms</label>
+          <div class="chip-group" id="platforms">
+            <div class="chip" data-val="LinkedIn">LinkedIn</div>
+            <div class="chip" data-val="Instagram">Instagram</div>
+            <div class="chip" data-val="TikTok">TikTok</div>
+            <div class="chip" data-val="Facebook">Facebook</div>
+            <div class="chip" data-val="X">X</div>
+            <div class="chip" data-val="YouTube Shorts">YouTube Shorts</div>
+          </div>
+        </div>
+        <div class="field full">
+          <label>Content Comfort Level</label>
+          <div class="chip-group" id="comfort">
+            <div class="chip" data-val="Beginner">Beginner</div>
+            <div class="chip" data-val="Intermediate">Intermediate</div>
+            <div class="chip" data-val="Advanced">Advanced</div>
+          </div>
+        </div>
+        <div class="field full">
+          <label>Anything else? (optional)</label>
+          <textarea id="f-notes" placeholder="Upcoming launches, topics to avoid, specific angles you want covered..."></textarea>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="generate()">Feed The Machine →</button>
+      <div class="save-note">Autosaves your latest strategy in this browser. No login. No API. No agency invoice hiding in the bushes.</div>
+        </main>
+        <aside class="side-rail" aria-label="Strategy Snack notes">
+          <div class="rail-card dark">
+            <span class="rail-kicker">What you get</span>
+            <h3>Not a content calendar. A starting point.</h3>
+            <ul>
+              <li>5 content pillars</li>
+              <li>25 post ideas</li>
+              <li>Hooks, CTAs, platform fit</li>
+              <li>Repeatable series ideas</li>
+              <li>One post to publish today</li>
+            </ul>
+          </div>
+          <div class="rail-card guru-quote">
+            <span class="rail-kicker">Marketing guru translator</span>
+            <p>“Post value” means nothing until someone tells you what value is.</p>
+            <small>This machine attempts to do that without a $7,000 PDF.</small>
+          </div>
+          <div class="rail-card">
+            <span class="rail-kicker">When to hire Ben</span>
+            <h3>The snack is free. The chef has bills.</h3>
+            <p>If you need positioning, campaigns, social systems, launch strategy, or someone to make the internet care, that is the human version.</p>
+            <a class="portfolio-mini" href="https://bencampbell.netlify.app" target="_blank" rel="noopener">View Ben’s Portfolio ↗</a>
+          </div>
+          <div class="buffer-rail-card">
+            <img src="buffer-logo.svg" alt="Buffer" style="width:90px;height:auto;margin-bottom:8px;display:block;" />
+            <span class="rail-kicker">Recommended scheduler</span>
+            <h3>Now go schedule it.</h3>
+            <p>Buffer is what Ben uses to post consistently without the chaos. Plan, schedule, and publish across every platform from one calm place.</p>
+            <a class="buffer-rail-link" href="https://join.buffer.com/ben-campbell" target="_blank" rel="noopener sponsored">Try Buffer Free ↗</a>
+            <span class="buffer-rail-disc">Affiliate link — I earn a small commission if you sign up. I only recommend tools I actually use.</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-loading" class="page">
+    <div class="loading-screen">
+      <div class="l-label" id="load-step">Analyzing your brand...</div>
+      <div class="loading-bar-wrap"><div class="loading-bar" id="load-bar"></div></div>
+      <div class="loading-text">COOKING YOUR<br>CONTENT SNACK</div>
+    </div>
+  </div>
+
+  <div id="page-results" class="page">
+    <div class="results-wrap">
+      <div class="results-toolbar">
+        <div class="title" id="result-title">Your Strategy</div>
+        <button class="btn-sm" onclick="copyFull()">Copy All</button>
+        <button class="btn-sm" onclick="downloadTxt()">Download TXT</button>
+        <button class="btn-sm cyan" onclick="shareNative()">Share Tool</button>
+        <button class="btn-sm" onclick="startOver()">Start Over</button>
+      </div>
+      <div class="bento" id="bento-grid"></div>
+      <form class="lead-form-card" name="strategy-snack-leads" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="leadForm">
+        <input type="hidden" name="form-name" value="strategy-snack-leads" />
+        <p style="display:none;"><label>Don’t fill this out: <input name="bot-field" /></label></p>
+        <input type="hidden" name="generated-brand" id="leadGeneratedBrand" value="" />
+        <h3>Need the full meal?</h3>
+        <p>The snack gets you started. If you want help turning the ideas into positioning, campaigns, social systems, or content that actually ships, send Ben a note.</p>
+        <div class="lead-form-grid">
+          <div class="field"><label>Your Name</label><input name="name" type="text" placeholder="Your name" required /></div>
+          <div class="field"><label>Email</label><input name="email" type="email" placeholder="you@email.com" required /></div>
+          <div class="field"><label>Business / Brand</label><input name="brand" type="text" placeholder="What are we helping?" /></div>
+          <div class="field"><label>Budget Vibe</label><select name="budget-vibe"><option value="">Select one...</option><option>Just need a little help</option><option>Need a real strategy</option><option>Need the full thing</option><option>Not sure yet</option></select></div>
+          <div class="field full"><label>What do you need help with?</label><textarea name="message" placeholder="Positioning, campaigns, content calendar, social strategy, launch support, weird internet goblin work, etc." required></textarea></div>
+        </div>
+        <button class="btn-primary" type="submit">Send Ben the Bat Signal →</button>
+        <div class="form-success" id="leadSuccess">Message sent. Ben has been professionally summoned.</div>
+      </form>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+// ─────────────────────────────────────────────
+// INDUSTRY × GOAL PILLAR LIBRARY
+// Each key: "industry_goal" → array of 5 pillars
+// Each pillar: { name, desc, ideas[5], hook, cta }
+// ─────────────────────────────────────────────
+const LIBRARY = {
+
+// ── FITNESS ──────────────────────────────────
+fitness_grow: [
+  { name:"Real Progress, No Filter", desc:"Show the actual journey — sweat, setbacks, and small wins. Audiences follow people who are honest about the grind, not just the highlight reel.", ideas:["Week 3 and I almost quit — here's what kept me going","My workout looked nothing like the plan today. Here's why that's fine","The fitness advice that actually worked for me (vs what I tried first)","What nobody shows you about getting in shape after 30","Progress pic I almost didn't post — but here we are"], hook:"The fitness account you actually need isn't showing you the full picture.", cta:"Follow if you're tired of the highlight reel. Real progress lives here." },
+  { name:"Workout How-Tos", desc:"Teach your audience a specific exercise, modification, or technique. Actionable content gets saved and shared more than anything else in fitness.", ideas:["How to do a proper Romanian deadlift if you've never tried one","3 beginner-friendly swaps for exercises that hurt your knees","The form mistake everyone makes on bench press (and how to fix it)","5-minute morning mobility routine you can do in bed","How to build a full-body workout with just a resistance band"], hook:"You're working out consistently and still not seeing results. Here's why.", cta:"Save this one. Come back to it when you need a form check." },
+  { name:"Myth Busting", desc:"Fitness is full of bad advice that won't die. Be the person who calls it out with evidence and a clear alternative.", ideas:["No, you don't need to do cardio every day to lose fat","The 'no pain no gain' mindset is actually keeping you injured","Spot reduction isn't real — here's what actually works","You don't need a gym membership to get strong","Why eating less is sometimes making your weight loss harder"], hook:"I've been in fitness for years and the amount of bad advice out there is actually alarming.", cta:"Drop your biggest fitness myth in the comments. Let's debunk it." },
+  { name:"Community & Motivation", desc:"Build belonging. People stay loyal to communities, not just content creators. Give your audience a place to feel seen.", ideas:["If you worked out at all this week, this post is for you","Who else started their fitness journey after a doctor's visit?","The type of gym-goer I love to see (and it's not who you think)","Tag someone who needs to hear this today","What getting fit actually gave me that had nothing to do with my body"], hook:"Fitness changed my life. But not the way I expected.", cta:"Tell me where you're at in your journey. No judgment here." },
+  { name:"Lifestyle & Nutrition", desc:"Show that fitness is a full-system game — sleep, food, stress, recovery all matter. Be the holistic resource your audience is missing.", ideas:["What I eat in a day as someone who actually lifts","The sleep habit that improved my training more than any supplement","3 high-protein meals I make when I have no time","Why I stopped counting calories and what I do instead","Recovery isn't lazy. Here's how I structure my rest days"], hook:"Your workouts aren't the problem. Your recovery is.", cta:"Save this. Your future self will thank you." }
+],
+
+fitness_sales: [
+  { name:"Client Transformations", desc:"Document real outcomes from real clients. Before/afters with the story behind them — not just bodies, but confidence, energy, and consistency.", ideas:["Client went from skipping workouts to showing up 5x/week — here's what changed","Before & after: 90 days with a plan that actually fit her schedule","He told me he'd 'tried everything.' 8 weeks later, this happened.","What my client learned in month one that she wishes she knew sooner","Real talk from a client: what coaching actually feels like from the inside"], hook:"I don't sell shortcuts. I sell systems that stick — and here's proof.", cta:"DM me 'READY' to see if my coaching is the right fit for you." },
+  { name:"What You Get", desc:"Break down your offer in concrete, specific terms. Not 'transformation' — tell them exactly what they're buying and why it works.", ideas:["Here's exactly what happens in week 1 of working with me","What's included in my program (and why I built it that way)","The difference between my coaching and a generic app","How I build your program around your actual schedule, not an ideal one","FAQ: Is your program right for me? Honest answer."], hook:"Most fitness programs fail because they weren't built for your life. Mine is.", cta:"See the full breakdown at the link in bio. Spots are limited." },
+  { name:"Common Objections Answered", desc:"Meet your audience where their doubts live. Address the real reasons they haven't bought yet.", ideas:["'I don't have time to work out.' Let me reframe that.","'I've tried programs before and quit.' Here's why this is different.","'I can just use YouTube.' You can. Here's what you'll miss.","'I can't afford a coach right now.' Let's talk about what's actually expensive.","'I'm not in good enough shape to start.' That's exactly why you should."], hook:"You've been telling yourself the same story for months. Let's challenge it.", cta:"Your questions are valid. Let's talk. DM me anytime." },
+  { name:"Social Proof", desc:"Let your clients do the selling. Testimonials, screenshots, and real stories are worth more than any ad.", ideas:["What she told me at the end of our 12 weeks together","Client DM that made my morning — sharing with permission","From 'I hate working out' to 4x a week. Her words, not mine.","Results that surprised even me (and I've been coaching for years)","The review that reminded me why I do this"], hook:"I could tell you my program works. Or I could let my clients.", cta:"Ready to write your own story? DM me to get started." },
+  { name:"Your Story & Method", desc:"Share why you do this and how your method is different. People buy from coaches they trust — and trust is built through story.", ideas:["Why I became a fitness coach (it wasn't for the obvious reason)","The method I use that most trainers skip entirely","What I got wrong about fitness before I figured this out","My philosophy: I don't chase aesthetics, I chase ability","The moment I knew I had to start coaching other people"], hook:"There are thousands of fitness coaches. Here's why my clients choose me.", cta:"Follow for a different kind of fitness perspective. No fluff." }
+],
+
+fitness_trust: [
+  { name:"Professional Credentials & POV", desc:"Show your qualifications, but more importantly, show your thinking. Competence earns trust faster than credentials alone.", ideas:["What my certification taught me vs what 10 years of coaching taught me","My honest take on the latest fitness trend everyone's talking about","Why I stopped recommending this popular exercise to most clients","The research on HIIT that most trainers aren't reading","What I wish more fitness professionals would say out loud"], hook:"Not every fitness 'fact' you've heard is actually true. Let's fix that.", cta:"Follow for evidence-based fitness content — no bro science here." },
+  { name:"Transparency & Realness", desc:"Show your own journey, including the parts that aren't Instagram-worthy. Authentic vulnerability builds deep loyalty.", ideas:["My own fitness slump this month and how I'm getting out of it","The week I skipped every workout and what that taught me","What my body actually looks like on a normal Tuesday","I made a mistake with a client. Here's what I learned.","Real numbers: what consistent training actually did for my health markers"], hook:"I'm a fitness coach and I don't have a six-pack every day. Here's what's real.", cta:"Follow if you want a coach who's honest about the process — not just the results." },
+  { name:"Client Education", desc:"Teach your audience how to evaluate fitness information so they make smarter decisions — and trust you more as a result.", ideas:["How to tell if a fitness account is actually qualified to give advice","Red flags to watch for in any fitness program before you buy","What 'NASM certified' actually means (and what it doesn't)","The questions you should ask any trainer before working with them","How to read a workout program and know if it's well-designed"], hook:"There's a lot of bad fitness advice out there. Here's how to spot it.", cta:"Save this. Share it with someone who needs a better coach." },
+  { name:"Process & Systems", desc:"Pull back the curtain on how you work. Showing your process is one of the most powerful trust-builders a coach can deploy.", ideas:["How I design a program for a new client (step by step)","The intake questions I ask every client before we start","How I decide what exercises are right for someone's goals","My check-in system and why it works better than weekly calls","How I handle it when a client's progress stalls"], hook:"Most coaches just hand you a plan. Here's how I build yours.", cta:"Follow to see how I actually run my coaching practice — no secrets." },
+  { name:"Community Stories", desc:"Celebrate your people. When your audience sees themselves reflected in your content, they trust you more and stay longer.", ideas:["Shoutout to every person who showed up this week even when they didn't want to","A win from my community that deserves its own post","The member who just hit a milestone nobody saw coming","Why I'm proud of this client — and it has nothing to do with the scale","What this community has taught me about resilience"], hook:"My clients don't just get results. They build something bigger.", cta:"You could be the next story I share. DM me to learn more." }
+],
+
+// ── SAAS / TECH ──────────────────────────────
+saas_grow: [
+  { name:"Build In Public", desc:"Document what you're building, deciding, and learning. The SaaS audience on social rewards transparency about process — not just product launches.", ideas:["We shipped a feature we almost cut. Here's what convinced us.","The metric we watch instead of MRR (and why)","3 things our users told us that changed our roadmap","Why we chose to build in [tech stack] and what we'd do differently","What our churn data taught us that our NPS score never could"], hook:"Most SaaS companies share the wins. We're going to share everything.", cta:"Follow if you want to see what building a software company actually looks like." },
+  { name:"Hot Takes & Industry POV", desc:"Have real opinions about the tools, trends, and practices in your space. Boring SaaS accounts blend in. Specific POVs get shared.", ideas:["Unpopular opinion: your tech stack matters less than your distribution strategy","The SaaS metric everyone obsesses over that actually means nothing","Why most B2B software has a UX problem and nobody's talking about it","The 'growth hack' that's actually just good product thinking","AI isn't replacing SaaS — but it's changing what SaaS has to be"], hook:"The SaaS advice that keeps getting recycled is keeping founders stuck.", cta:"Follow for takes on software, growth, and building products that last." },
+  { name:"Founder & Team Stories", desc:"Put humans behind the logo. SaaS buyers trust people, then products. Show the team, the decisions, the culture.", ideas:["Why we turned down a partnership that looked perfect on paper","The hire that changed everything about how we build","A decision I made in year one that still haunts me (and what I fixed)","Our remote team has never met in person. Here's how we make it work.","The week we thought about shutting down — and what we learned"], hook:"Behind every SaaS is a team making hard calls with incomplete information.", cta:"Follow along as we build this thing in public — wins, mistakes, and all." },
+  { name:"Use Case Education", desc:"Show your product solving real problems in specific industries or workflows. This is the content that turns lurkers into trial signups.", ideas:["How a solo founder uses [product] to replace 3 different tools","[Industry] team saved 6 hours/week with this workflow in [product]","The exact setup a [role] uses in [product] to manage their pipeline","3 ways [product] handles [problem] that [competitor] can't","A day in the life of a power user — every tool, every trigger"], hook:"You've heard about [product]. Here's what it actually looks like in the wild.", cta:"Try it free. Link in bio. No credit card required." },
+  { name:"Market Commentary", desc:"React to industry news, funding rounds, and trends with genuine analysis. SaaS founders and operators love content that helps them think.", ideas:["What [major company] shutting down [feature] means for everyone in [space]","This funding round tells us a lot about where the market is going","The trend I'm watching in [category] that nobody's written about yet","Why the consolidation happening in [space] is actually good for smaller players","My take on the 'AI-first' narrative and what it gets wrong"], hook:"The [industry] news cycle moves fast. Here's the take you actually need.", cta:"Follow for weekly signal vs noise analysis on [space]." }
+],
+
+saas_sales: [
+  { name:"Problem-First Content", desc:"Name the exact friction your product removes. The best SaaS content makes the pain feel undeniable before it mentions the solution.", ideas:["If your team is still doing [task] manually, here's what that's costing you","The reason [workflow] breaks down at scale (and what companies do about it)","Signs your current [tool category] is holding your team back","How much time does [problem] actually cost per week? (We did the math)","What happens when [process] doesn't have a system behind it"], hook:"The [problem] you've been working around has a fix. You're just not using it.", cta:"See how [offer] handles this in 2 minutes — demo link in bio." },
+  { name:"Feature Storytelling", desc:"Don't announce features — tell the story of the problem they solve. Outcome-first feature content converts.", ideas:["We built [feature] because a customer showed us something that broke our heart","How [feature] works and why we built it this way (not the obvious way)","The edge case that led to [feature] — and why it matters for your team","[Feature] in 60 seconds: here's what changes for your workflow","Before [feature] vs after [feature] — a real user workflow comparison"], hook:"Software features don't matter. The problems they solve do. Here's ours.", cta:"Activate [feature] in your account today. Settings → [path]." },
+  { name:"ROI & Business Case", desc:"Help your buyers justify the purchase internally. Give them the numbers, the frameworks, and the language they need.", ideas:["How to calculate what [problem] is actually costing your company","The ROI calculation our customers use to justify [product] internally","What 'saving time' actually means when 4 people use [product] every day","Our customers report [outcome] in the first 30 days — here's how","The business case for [product]: a template you can steal"], hook:"Your boss needs a number, not a feature list. Here's the number.", cta:"Need a custom ROI analysis? DM us your team size." },
+  { name:"Customer Stories", desc:"Your customers are your best salespeople. Surface their outcomes constantly and specifically.", ideas:["[Customer type] reduced [metric] by [X]% using this workflow in [product]","From spreadsheet chaos to [outcome]: a [company type] story","How a [team size] team uses [product] to do what used to take twice as many people","The customer who said they'd 'never switch tools again' — and what changed their mind","Interview: how [customer type] went from [before] to [after] in 60 days"], hook:"Don't take our word for it. Here's what [industry] teams say after 90 days.", cta:"Book a 15-min call. We'll show you how this works for your team." },
+  { name:"Comparison & Positioning", desc:"Help buyers understand why you're the right choice without being snarky. Confident, specific positioning wins.", ideas:["[Product] vs [competitor]: what's actually different (honest breakdown)","Why [product] isn't for everyone — and who it's built for","The workflow [competitor] can't do that [product] was designed for","What to look for when evaluating [tool category] (regardless of who you choose)","The questions to ask any [tool category] vendor before you sign"], hook:"Every [tool category] looks the same on a comparison page. Here's what to actually look for.", cta:"See a side-by-side comparison. Link in bio." }
+],
+
+saas_trust: [
+  { name:"Transparency & Roadmap", desc:"Show customers where you're going and how you make decisions. SaaS buyers reward companies that are honest about their product journey.", ideas:["Our Q3 roadmap: what we're building and why (honest version)","A feature we cut from the roadmap and why we made that call","How we prioritize what to build next — the actual framework","Things we're not going to build: a list with reasons","What our customers asked for most this quarter and how we responded"], hook:"Software roadmaps are usually marketing. Ours is a real conversation.", cta:"Comment with what you'd want us to build next. We actually read these." },
+  { name:"Engineering & Security", desc:"For technical buyers, showing how you build is as important as what you build.", ideas:["How we handle data security at [product] — the non-marketing version","Our approach to uptime and what we do when things break","Why we chose [architecture decision] and what tradeoffs it comes with","The testing process behind every release we ship","Our incident response process: what happens when [product] has a problem"], hook:"Most SaaS companies talk about security. Here's what it actually looks like.", cta:"Read our security docs. Link in bio. No sales page, just specs." },
+  { name:"Customer Success Stories", desc:"Outcomes, not features. Show the real-world impact of your product through specific, named customer experiences.", ideas:["How [customer] onboarded 50 users in a week with [product]","The support ticket that led to a product feature (and the customer who inspired it)","What [customer] learned in their first 30 days with [product]","A customer called us with a problem. Here's how we fixed it — and improved the product.","Our longest-tenured customer: why they've stayed for [X] years"], hook:"You can read our landing page. Or you can read what customers actually say.", cta:"See all our case studies. Link in bio." },
+  { name:"Team & Culture", desc:"Show the people behind the product. Buyers trust companies whose values they can see in action.", ideas:["The value we take most seriously at [company] and how it shows up in the product","Why we have a [specific policy] that most software companies don't","Our support team response time is [X]. Here's how we keep it there.","How we handle negative reviews — the actual process","Meet [team member]: why they joined [company] and what they're working on"], hook:"Software is built by people. Here's who's building ours.", cta:"Follow to see how we build software we're proud of." },
+  { name:"Honest Content", desc:"Acknowledge limitations, share hard truths, and push back on bad advice in your space. Honest brands earn fierce loyalty.", ideas:["[Product] isn't the right fit for [use case] — and here's what is","What we got wrong about [product decision] in year one","The feature we're most proud of — and the one that still frustrates us","An honest answer to the most common objection we hear","We lost a customer to [competitor] and we learned something from why"], hook:"We'd rather tell you the truth than lose your trust.", cta:"Have a hard question? DM us. We'll give you a real answer." }
+],
+
+// ── REAL ESTATE ──────────────────────────────
+realestate_grow: [
+  { name:"Local Market Intel", desc:"Be the go-to source for what's actually happening in your market — not national headlines, but street-level truth.", ideas:["What [neighborhood] homes are actually selling for right now (not Zillow)","3 neighborhoods in [city] that buyers are sleeping on","Why [area] inventory is down and what it means for buyers right now","The [city] housing stat everyone's misreading and what it actually means","This zip code surprised me this month — here's the data"], hook:"Stop reading national housing news. Here's what's actually happening in [city].", cta:"Follow for real local market updates — no clickbait, no scare tactics." },
+  { name:"Behind The Listing", desc:"Show what goes into preparing, pricing, and marketing a home. The process content real estate agents rarely share.", ideas:["What I did to prep this listing before photos — and what it cost","Why this house sat for 30 days and what we did to fix it","The listing that had 11 offers in 48 hours — here's what we did differently","What 'coming soon' status actually means and when to use it","Before the photos: a real listing prep checklist"], hook:"There's more strategy behind a listing than most sellers realize.", cta:"Thinking about selling? Let's talk before you list." },
+  { name:"Buyer & Seller Education", desc:"Position yourself as the agent who actually explains things. Most buyers and sellers are confused — be the clarity they're looking for.", ideas:["The difference between pre-qualified and pre-approved (it matters a lot more than you think)","What 'as-is' really means when you see it in a listing","Why your offer was rejected even though you offered asking price","The inspection items that should scare you vs the ones that are totally fine","What closing costs actually look like on a $400k home (real numbers)"], hook:"Most buyers don't know this until it's too late. Here's what to learn now.", cta:"Save this. Share it with anyone who's thinking about buying this year." },
+  { name:"Home Tours & Listings", desc:"Make your listings content, not ads. Storytelling around a property earns more attention than a photo carousel.", ideas:["This home has a feature I've never seen before in this price range","Tour with me: a [style] home that actually has great natural light","The house that looked small online but felt huge in person","Why I loved this listing even though it needed work","[City] home under $[price]: here's what you actually get"], hook:"The best homes sell before most buyers even know they exist. Stay close.", cta:"Follow so you see new listings before anyone else." },
+  { name:"Personal Brand & Story", desc:"Real estate is relationship-driven. Let people know who you are before they need an agent — so when they do, they already trust you.", ideas:["Why I got into real estate (it's not the answer you'd expect)","The deal that almost fell apart and what I did to save it","A mistake I made early in my career and what it taught me","What I actually do all day (the real version)","What I look for in a neighborhood that most agents won't tell you"], hook:"Your agent matters more than most buyers realize. Here's why I do things differently.", cta:"Follow if you want an agent who treats buying a home like the big deal it is." }
+],
+
+realestate_sales: [
+  { name:"Seller-Specific Content", desc:"Speak directly to sellers — their fears, their timeline, their goals. Seller content is the highest-converting real estate pillar.", ideas:["3 things that will cost you money when you sell (and how to avoid them)","Why overpricing your home almost always backfires","What buyers are looking for right now in [city] — and how to give them that","The prep work that gets you more money at closing","When to sell: my honest take on [current market conditions]"], hook:"Sellers leave money on the table every day. Here's what to do instead.", cta:"Thinking about listing? Let's talk before you commit to anything." },
+  { name:"Buyer Journey Content", desc:"Walk buyers through the process and show up at every decision point. Informed buyers are better clients.", ideas:["Month 1 of the homebuying process: what to actually do first","How to win in a competitive market without going way over budget","The questions to ask at every open house (most buyers forget these)","What to negotiate beyond price when you're buying a home","Why I tell every buyer to get a pre-inspection before writing an offer"], hook:"The homebuying process has more steps than your lender told you about.", cta:"First-time buyer? DM me. I'll walk you through the whole thing." },
+  { name:"Social Proof & Results", desc:"Your track record is your best marketing. Surface results constantly — sold prices, days on market, multiple offers.", ideas:["Listed Friday. Multiple offers by Sunday. Here's what made the difference.","We sold this home for [X]% over asking — here's how","Our sellers' average days on market this year vs the local average","Why this buyer won with the 4th-highest offer (not a typo)","A closing story worth sharing: what this family is doing with the keys now"], hook:"Numbers don't lie. Here's what my track record actually looks like.", cta:"Want results like these? Let's talk about what your home could do." },
+  { name:"Investment & Wealth Building", desc:"Attract buyers who think about real estate as a long-term wealth strategy — not just a place to live.", ideas:["How homeownership builds wealth over 10 years (real math)","The [city] neighborhoods where appreciation has been strongest","Is now a good time to buy as an investment? My honest answer.","How to evaluate a rental property in [market] right now","What first-time investors get wrong about real estate (and how to avoid it)"], hook:"Real estate is the #1 wealth-builder for everyday people. Here's how to use it.", cta:"Thinking about investment property? Let's run the numbers together." },
+  { name:"Offer & Negotiation Strategy", desc:"Help buyers and sellers understand the strategy side of transactions. This content makes you look like the smartest agent in the room.", ideas:["The escalation clause: when to use it and when to skip it","How I write an offer that wins in a competitive market","What makes a seller choose a lower offer over a higher one","The inspection response strategy that keeps deals alive","When to walk away from a deal (and how to know)"], hook:"Most people don't realize how much strategy goes into a real estate offer.", cta:"Want an agent who negotiates like this on your behalf? Let's talk." }
+],
+
+// ── COACHING / CONSULTING ─────────────────────
+coaching_grow: [
+  { name:"Thought Leadership", desc:"Share your genuine perspective on the problems your clients face. Bold opinions are the fastest way to build an audience as a coach.", ideas:["The advice every [client type] keeps getting that's actually holding them back","What [goal] actually requires — and why nobody wants to hear it","The coaching industry problem I'm not willing to ignore anymore","Why [popular approach] works for some people and fails for most","My most controversial belief about [your niche] — and why I stand by it"], hook:"Most coaches in [space] are teaching the same thing. Here's what they're missing.", cta:"Follow if you're tired of advice that sounds good but doesn't land." },
+  { name:"Client Story Spotlights", desc:"Tell transformation stories with context, emotion, and specifics. Not just results — the whole journey.", ideas:["She came to me believing [limiting belief]. Here's what shifted.","The client who had tried everything before working with me — and what finally worked","What 6 months of coaching looks like from the inside","A client win that had nothing to do with [obvious metric] — and everything to do with [real thing]","The moment a client said something that completely changed how I coach"], hook:"Transformation doesn't look the way you think it does. Let me show you.", cta:"Follow for real stories about what growth actually looks like." },
+  { name:"Your Framework & Method", desc:"Give your audience a taste of how you think and how you work. Intellectual generosity grows loyal audiences fast.", ideas:["The 3-part framework I use with every new client","How I diagnose what's really blocking [audience type] in the first session","The question I ask that unlocks everything else","My signature process, explained — step by step","Why most [audience type] are solving the wrong problem"], hook:"Most people in [niche] focus on the symptom. I work on the root.", cta:"Follow to learn the framework behind real results." },
+  { name:"Behind The Coaching Business", desc:"Show what it's like to run a coaching practice. This content attracts clients AND peers — a double audience win.", ideas:["What a full coaching week actually looks like for me","How I structure my offers (and why I changed them twice)","The boundary I set that changed my business","What I charge and why (transparency post)","The tools I use to run my entire coaching practice"], hook:"Running a coaching business is nothing like what the gurus show you.", cta:"Follow for an honest look at what building a coaching practice actually takes." },
+  { name:"Mindset & Growth Content", desc:"Speak to the internal game — the beliefs, fears, and patterns that stop your audience from getting what they want.", ideas:["The belief that's costing [audience type] the most right now","Why [audience] keep starting over (and how to stop)","The fear I see in almost every new client — and how we move through it","What 'not ready' really means (and what to do about it)","The mindset shift that changes everything for [audience type]"], hook:"Your [goal] isn't a strategy problem. It's a belief problem.", cta:"Follow if you're ready to work on the thing that's actually in the way." }
+],
+
+coaching_sales: [
+  { name:"The Problem You Solve", desc:"Name the exact situation your ideal client is in right now. Make them feel seen before you ever mention your offer.", ideas:["If you're [situation] and doing [attempted solution] but still [result], this is for you","The real reason [audience type] aren't getting [desired outcome]","What [audience type] try first — and why it usually doesn't work","Signs you're ready to stop figuring this out alone","The cost of staying stuck in [problem] for another 6 months"], hook:"You don't have a [surface problem]. You have a [real problem]. There's a difference.", cta:"DM me '[keyword]' if this is where you are right now." },
+  { name:"Offer Clarity", desc:"Explain your offer with specifics — who it's for, what happens, what changes, what's included. Vague offers don't convert.", ideas:["Here's exactly what happens when you work with me — week by week","Who my coaching is for (and who it's not)","What's included, what's not, and why I built it this way","The difference between my 1:1 program and everything else out there","Your questions about working together — answered honestly"], hook:"If you've been curious about coaching but not sure it's right for you, let me clear that up.", cta:"Full details at the link in bio. Applications open now." },
+  { name:"Results & Case Studies", desc:"Outcomes with context. Not just 'she tripled her income' — the actual situation, the work, and the result.", ideas:["Client came to me with [specific problem]. 90 days later, here's where she is.","The result that surprised even me — and what made it possible","What [client type] gain from coaching beyond the obvious outcome","A result that wasn't on my client's radar when we started","From [before state] to [after state]: the whole story"], hook:"Real results look different than what you see in screenshots.", cta:"Want to be my next case study? DM me to apply." },
+  { name:"Objection Handling", desc:"Address the real reasons your ideal client hasn't said yes yet. Meet them where the doubt lives.", ideas:["'I'm not sure I need a coach.' Here's how to know if you do.","'I've done coaching before and it didn't work.' That's worth talking about.","'I can't afford it right now.' Let's be honest about what that means.","'I want to wait until [life thing] settles down.' My honest response.","'I need to think about it.' What that usually really means."], hook:"The thing standing between you and [outcome] is probably not what you think.", cta:"Your hesitation is valid. Let's talk about it. DM me anytime." },
+  { name:"Urgency & Enrollment", desc:"Drive timely action without being pushy. Honest urgency is better than manufactured scarcity.", ideas:["I have [X] spots opening next month. Here's who I'm looking for.","Why I cap my client roster — and what that means for results","Enrollment for [program] closes [date]. Here's what to know.","The difference between applying now vs applying in 3 months","If you've been thinking about this for a while, this is the sign"], hook:"The right time to start is almost never when everything is perfect.", cta:"Apply by [date] to be considered for the next cohort." }
+],
+
+// ── FOOD & BEVERAGE ──────────────────────────
+food_grow: [
+  { name:"Recipes & Techniques", desc:"Teach people how to cook something specific and delicious. Recipe content is the most consistently searched food content on every platform.", ideas:["The 20-minute weeknight dinner I make when I have nothing left to give","My version of [classic dish] — and why I do it differently","The technique that improved my cooking more than any recipe ever did","3 ingredients that make everything taste more expensive","One pan, one hour, four servings: the formula I use every week"], hook:"You don't need more recipes. You need this one technique.", cta:"Save this. Come back when you're staring at your fridge wondering what to make." },
+  { name:"Behind The Food", desc:"Show what goes into your food — sourcing, process, values, obsessions. People love knowing where things come from.", ideas:["Why we source [ingredient] from [place] — the real reason","What goes into [dish/product] that you can't see on the label","The supplier relationship behind our [ingredient] that started with a cold call","Our kitchen on a prep day: what it actually looks like","The batch of [product] we almost scrapped — and what we fixed"], hook:"The best food has a story. Here's ours.", cta:"Follow to go behind the scenes of [brand]." },
+  { name:"Food Culture & POV", desc:"Have opinions about food trends, ingredients, and culture. Strong food takes get shared by fellow obsessives.", ideas:["The overrated food trend I'm tired of seeing everywhere","Underrated ingredient everyone should be cooking with right now","Why [cuisine] deserves more respect in [city/market]","The dish that changed how I think about cooking","My honest take on [food trend] that's everywhere right now"], hook:"Nobody's saying this about [food topic] and honestly someone needed to.", cta:"Follow for opinions on food that go beyond 'yum.'" },
+  { name:"Community & Local Love", desc:"Root your brand in community. Food that belongs somewhere is more memorable than food that belongs everywhere.", ideas:["The [city] spot that inspired this dish on our menu","A customer who's been coming in since day one — their story","Why we participate in [local event] every year","The neighborhood that shaped how we cook","Meet the farmer/supplier/producer behind our [ingredient]"], hook:"Food tastes better when you know where it's from.", cta:"Follow [brand] — we're proudly local and not pretending otherwise." },
+  { name:"Food & Lifestyle", desc:"Show food as part of how people actually live — not just what's on the plate, but the context around it.", ideas:["What I eat when I'm not cooking for anyone else","The meal that has saved my week every Monday for a year","Cooking for one: recipes that don't make you feel like you're settling","How I meal prep without hating myself by Sunday afternoon","The Friday night meal that became a family ritual"], hook:"The best meals aren't always the fanciest. They're the ones you make time for.", cta:"Follow for food that fits in your actual life." }
+],
+
+food_sales: [
+  { name:"Product Storytelling", desc:"Sell through story, not specs. Why does this product exist? Who made it? What does it replace in someone's life?", ideas:["The gap in the market that made us build [product]","What [product] replaced in my own kitchen — and why I never went back","The version of [product] that took 18 attempts to get right","Why [product] works when [alternative] doesn't for [audience]","What a week with [product] looks like for a real customer"], hook:"[Product] exists because we couldn't find what we actually wanted.", cta:"Order at the link in bio. Ships to your door by [day]." },
+  { name:"Sampling & Sensory Content", desc:"Make people taste it through the screen. Sensory-rich content — texture, sound, process — drives food purchases.", ideas:["The sound this makes when it hits the pan — you need to hear it","Close-up of [product] that makes us irrationally proud","How [product] smells when you first open the bag — we can't explain it, you have to try it","The texture of [dish/product] that our customers keep talking about","Watch [product] go from raw to ready in 45 seconds"], hook:"We can't send you a sample. Yet. But this is the next best thing.", cta:"Try [product] risk-free. Free returns if it's not everything we said." },
+  { name:"Use Cases & Occasions", desc:"Help buyers visualize [product] in their life. The more specific the occasion, the more they can see themselves buying.", ideas:["The dinner party dish you can make in advance using [product]","[Product] as a gift: here's the crowd it works for","Weeknight version vs weekend version — both work with [product]","How to use [product] if you've never cooked with [ingredient] before","[Product] for meal preppers: here's a full week of ideas"], hook:"[Product] is more versatile than you think. Here's proof.", cta:"Shop now. Link in bio. Free shipping on orders over $[X]." },
+  { name:"Social Proof", desc:"Let customers do the selling. Food UGC and reviews convert better than branded content.", ideas:["Customer review we didn't expect — sharing with permission","The DM we got last week that made our whole team smile","What customers say about [product] after 30 days in their kitchen","User photo of the week: they made [dish] with [product]","Review roundup: here's what [X] real customers said"], hook:"Don't take our word for it. Here's what your people are saying.", cta:"Try [product] and tag us. We share every single one." },
+  { name:"Seasonal & Limited Drops", desc:"Create urgency with seasonal items and limited releases. Scarcity and time-sensitivity work especially well in food.", ideas:["[Seasonal product] is back — and it sells out every year","Why we only make [product] in [season/month]","Behind the limited run: how we decided to bring [product] back","Only [X] units left of [seasonal item]","This is the last batch of [product] until [season]"], hook:"Some things are better because they don't last forever.", cta:"Order [seasonal product] before it's gone. Link in bio." }
+],
+
+// ── CREATIVE SERVICES ─────────────────────────
+creative_grow: [
+  { name:"Process & Craft", desc:"Show your work in progress — not just the polished final product. The creative process is endlessly fascinating to both clients and peers.", ideas:["Before and after: how this project evolved from brief to final delivery","The sketch that became the brand identity for [client type]","How I approach color when I have complete creative freedom","Why this logo went through 6 rounds — and what each version taught me","The creative decision I almost didn't make (and why I'm glad I did)"], hook:"The final version never looks like the first one. Here's the full story.", cta:"Follow for a behind-the-scenes look at how creative work actually gets made." },
+  { name:"Portfolio Storytelling", desc:"Your portfolio needs context, not just visuals. Tell the story behind the work — the brief, the challenge, the decision-making.", ideas:["The brief: [client] needed [goal]. Here's what we built and why.","This project had one constraint that made it better","The client who trusted us completely — and what that unlocked","A project I'm proud of that almost nobody saw","What I would do differently on this project if I had another shot"], hook:"Great creative work doesn't happen in a vacuum. Here's the context behind this one.", cta:"See the full project breakdown at [link]. Follow for more." },
+  { name:"Industry Takes", desc:"Have opinions about design, photography, video, or whatever your craft is. The creative community rewards strong POVs.", ideas:["The design trend I'm already tired of seeing everywhere","What makes [craft] actually hard — not just technically, but creatively","The client feedback that secretly made the project better","Why [popular style] is overused and what I'd recommend instead","What AI is doing to [creative field] — my honest take"], hook:"Most designers/photographers/editors won't say this publicly. I will.", cta:"Follow for takes on [craft] that go beyond tutorials and aesthetics." },
+  { name:"Creative Tips & Education", desc:"Teach your audience something real about your craft. Value-first content grows an audience of peers and future clients.", ideas:["The typography rule I apply to every project without fail","3 things I check before I call a design/photo/video done","How I approach creative briefs when clients don't know what they want","The free tool that changed how I present work to clients","What I wish I knew in year one of being a [role]"], hook:"I've been doing [craft] for [X] years. Here's the shortcut I wish I had.", cta:"Save this. The tutorial version is coming next week." },
+  { name:"Client Collaboration", desc:"Show what it's like to work with you. Demystify the process from intake to delivery.", ideas:["What my client onboarding actually looks like — step by step","The questions I ask before I touch any creative work","How I handle client feedback that misses the mark — honestly","What 'unlimited revisions' really means and why I don't offer it","Why I show 1-2 concepts instead of 5 — and how clients feel about it afterwards"], hook:"Working with a creative shouldn't feel like a mystery. Here's how I make it easy.", cta:"Curious about working together? DM me. Let's see if it's a fit." }
+],
+
+creative_sales: [
+  { name:"The ROI of Great Creative", desc:"Help clients understand what professional creative work actually does for their business. Commodity thinking kills creative budgets.", ideas:["What a [logo/photo shoot/video] actually does for your brand (not what you think)","The cost of bad creative: a real example from a client who came to me after","Why [DIY tool] works for some things and fails for brand work","What clients say after investing in professional [creative service]","The conversion lift a client saw after we redesigned their [deliverable]"], hook:"Good creative isn't an expense. It's infrastructure. Here's why.", cta:"Ready to talk about what better creative could do for your brand? DM me." },
+  { name:"Project Spotlights", desc:"Walk through completed projects with enough specificity to make potential clients see themselves in the work.", ideas:["Project spotlight: [industry] client needed [goal]. Here's the solution.","The brand identity that went from concept to launch in [X] weeks","How we approached [creative challenge] for a [client type] client","The deliverables that came out of a [service] engagement (full list)","What this client said after seeing the final work — and why it matters"], hook:"The work speaks. But so does the story behind it.", cta:"Interested in a similar project? Let's talk. DM or link in bio." },
+  { name:"Service Education", desc:"Explain what you do, how you price, and what clients should expect — removing friction from the decision to hire you.", ideas:["What's included in my [service] package (and what's not)","How I price creative work — and why I stopped doing hourly","The timeline for a typical [project type] — realistic expectations","What to prepare before our first call so we can hit the ground running","Why I require a discovery call before every project"], hook:"Hiring a creative shouldn't feel like a gamble. Here's exactly how I work.", cta:"Book an intro call at the link in bio. No sales pressure." },
+  { name:"Niche Social Proof", desc:"Target specific industries with specific proof. A restaurant owner trusts a photographer with restaurant clients.", ideas:["[Industry] businesses we've worked with — and what we built for them","Before & after: [industry] client's brand before and after working together","What [industry] clients say after their [service] is complete","Why I love working with [client type] — and what makes that work different","Case study: how [creative work] helped [client type] achieve [outcome]"], hook:"The best creative work happens when you work with someone who understands your world.", cta:"Work in [industry]? Let's talk. I know your audience." },
+  { name:"Availability & Urgency", desc:"Keep your audience aware of your capacity and current availability. This drives timely inquiries from warm leads.", ideas:["Taking on [X] new clients in [month]. Here's what I'm looking for.","Project type I'm most excited to take on right now","[Month] is filling up. Here's how to get on my calendar.","Announcing one open spot for a [project type] starting [date]","Current client projects I'm working on — and what I have room for next"], hook:"The best creatives stay booked. If you've been thinking about reaching out, now is the time.", cta:"Drop me a DM or fill out the inquiry form at the link in bio." }
+],
+
+// ── E-COMMERCE ───────────────────────────────
+ecommerce_grow: [
+  { name:"Product in the Wild", desc:"Show your product living in the world — styled, used, loved. Real context sells better than white backgrounds.", ideas:["How our customers are styling [product] this season","UGC of the week: [product] in a home we never expected","The way [product] actually gets used vs how we originally imagined","Our team's favorite way to use [product] (3 very different answers)","[Product] in a day: morning, afternoon, and night"], hook:"The best thing about [product] is how many different ways people use it.", cta:"Tag us in your [product] photos. We share every one." },
+  { name:"Behind The Brand", desc:"Show your sourcing, your values, your process, your team. DTC customers buy into brands, not just products.", ideas:["Where [product] is made — and why we chose that factory/supplier/maker","The material we spent 6 months finding before we felt good about launching","Meet the person who [role] at [brand]","Why we made [brand decision] that other brands don't","The product we almost launched — and why we pulled it"], hook:"You can buy [product category] anywhere. Here's why people buy ours.", cta:"Follow [brand] to go behind the curtain on what we build and why." },
+  { name:"Education & Use Cases", desc:"Teach your audience how to get more value out of what you sell. Educated customers buy more, return less, and refer more.", ideas:["The [product] mistake most people make in the first week","How to get the most out of [product] — tips from our most loyal customers","[Product] 101: everything to know before your first order","The use case for [product] you probably haven't tried yet","How to pair [product] with [complementary thing] for [better outcome]"], hook:"Most people only use [product] one way. Here are four more.", cta:"Save this for when your order arrives." },
+  { name:"Trend & Culture", desc:"Connect your product to what's culturally relevant right now. Trend-aware brands grow faster.", ideas:["[Product] and the [trend] moment: why this is the year to care about [value]","How [cultural shift] is changing how people think about [product category]","The aesthetic moment [product] was made for — and why it's having a moment","What [pop culture thing] gets right about [product category]","Why [season/moment/year] is the perfect time for [product]"], hook:"[Product category] is having a moment. Here's where [brand] fits in.", cta:"Follow [brand] — we stay ahead of what's coming next." },
+  { name:"Community & UGC", desc:"Turn your customers into content. UGC is the most credible and cost-effective growth engine for e-commerce brands.", ideas:["Customer photo of the month — congrats to [handle]","The review that stopped us in our tracks — sharing it here","How our community is using [product] in ways we didn't expect","The [product] photo that outperformed every piece of branded content we've made","Real customers, real homes, real [product]: this week's roundup"], hook:"Our best marketing doesn't come from us. It comes from people like you.", cta:"Order [product], take a photo, tag us. We'll feature you here." }
+],
+
+ecommerce_sales: [
+  { name:"Conversion-Focused Product Content", desc:"Direct, specific content designed to move people from 'interested' to 'cart.' Urgency, specificity, and outcome-first messaging.", ideas:["[Product] is the answer if you're dealing with [specific problem]","What you get for $[price]: a full breakdown","The reason first-time buyers say they wish they'd ordered sooner","[Product] vs DIY: an honest comparison","In stock now. Ships in [X] days. Here's what to order."], hook:"You've been thinking about ordering [product]. Here's the push you needed.", cta:"Shop now. Link in bio. Free shipping on orders over $[X]." },
+  { name:"Reviews & Social Proof", desc:"Surface your best reviews constantly and in creative ways. Proof converts better than copy.", ideas:["5-star review we got this week — and why it meant a lot","What customers say after their first month with [product]","The return rate for [product] is [X]%. Here's why.","Our most-reviewed product and what people love about it","Real before & after from a verified customer (with permission)"], hook:"Don't take our word for it. Here's what [X]+ customers have said.", cta:"Read all our reviews at [link]. Then place your order." },
+  { name:"Limited Drops & Promotions", desc:"Create timely urgency without devaluing your brand. Specific, honest, well-framed urgency drives real sales.", ideas:["[Product] is back — and selling faster than last time","Only [X] units left in [variant]. Not restocking until [date].","[Sale/offer] ends at midnight on [date]. Here's what to know.","The color/flavor/style that always sells out first — it's in stock right now","We're releasing [X] units of [new product] on [date]. Waitlist open now."], hook:"Some things don't wait. [Product] is one of them.", cta:"Add to cart before it's gone. Link in bio." },
+  { name:"Gift & Occasion Content", desc:"Position your product as the obvious choice for gifting occasions — this expands your buyer pool significantly.", ideas:["The gift for [person] who has everything — [product] explained","[Product] as a [occasion] gift: here's how to make it feel personal","Why [product] is the gift that keeps getting complimented","Gift wrapping, gift notes, and fast shipping: how we handle gifting at [brand]","Corporate gifts: why [product] is our most popular bulk order"], hook:"Stuck on what to get [person]? This is the answer.", cta:"Order by [date] for [occasion] delivery. Gift wrapping available at checkout." },
+  { name:"Bundles & Upsells", desc:"Increase average order value through smart bundle and pairing content.", ideas:["The [product] combo our best customers always order together","Build your perfect [product system]: start with these 3","Why [product A] + [product B] works better than either alone","Our starter bundle: everything you need to actually get started","The [product] upgrade most people don't know about — but should"] , hook:"Most people start with [product]. The ones who get the best results add this.", cta:"Bundle and save [X]%. Shop the combo at the link in bio." }
+],
+
+// ── FINANCE ──────────────────────────────────
+finance_grow: [
+  { name:"Personal Finance Education", desc:"Break down money concepts that feel intimidating into content that actually helps people take action.", ideas:["What a Roth IRA actually is — explained like you're 25 and finally ready to care","The difference between good debt and bad debt (with real examples)","Why your budget keeps failing — and the simpler version that works","What [financial concept] means and why it matters for [audience]","The money move I wish I'd made in my 20s (not clickbait)"], hook:"The financial system wasn't built to be understood. Let me fix that.", cta:"Follow for money content that makes you feel smarter, not worse." },
+  { name:"Market & News Commentary", desc:"React to economic news and market events with genuine analysis. Be the voice that puts things in context.", ideas:["What today's [economic news] actually means for your [accounts/savings/portfolio]","The Fed rate decision explained in 3 sentences that actually make sense","Why I'm not panicking about [market event] — here's how I'm thinking about it","The economic news nobody's talking about — and why it matters","What this recession signal does and doesn't mean for your money"], hook:"Financial news is designed to be alarming. Let's look at it clearly instead.", cta:"Follow for weekly market context — no fear, no hype." },
+  { name:"Budgeting & Spending Systems", desc:"Give your audience practical tools for managing money day-to-day. Tactical content earns trust quickly.", ideas:["The budgeting method I've seen work for people who hate budgets","How I allocate my income — the percentages and why","The subscription audit that saves people $100+ a month (do this today)","Why I stopped using a spending category called 'miscellaneous'","How to pay yourself first when money is already tight"], hook:"Budgeting advice is everywhere. Here's what actually works in the real world.", cta:"Save this and actually do it this weekend. Your future self will be glad." },
+  { name:"Building Wealth Basics", desc:"Demystify investing, saving, and building long-term wealth for an audience that's just figuring this out.", ideas:["What to do with $1,000 if you have no idea where to start","Index funds explained without the jargon — why I recommend them first","The wealth gap between people who invest and people who don't (the math is wild)","How compound interest works — visualized simply","3 investing mistakes I see over and over with first-timers"], hook:"Wealth building isn't complicated. It's just not taught anywhere.", cta:"Follow for the financial education system that failed you." },
+  { name:"Financial Mindset", desc:"Address the emotional and psychological side of money — the side that actually drives most financial decisions.", ideas:["The money story from childhood that's affecting your finances right now","Why high earners still feel broke — the spending psychology behind it","The guilt I see around money that's keeping people from building wealth","What 'good with money' actually means — it's not what you think","Financial anxiety is real. Here's how I talk to clients about it."], hook:"Most money problems aren't math problems. They're psychology problems.", cta:"Follow if you want to fix your relationship with money — not just your budget." }
+],
+
+// ── EDUCATION / COURSES ───────────────────────
+education_grow: [
+  { name:"Free Lessons & Previews", desc:"Give away genuinely valuable content from inside your curriculum. The more useful your free content, the more people trust your paid offer.", ideas:["Lesson 1 from [course]: here's a preview — take it for free","The concept from [topic] that changed how I think about [field]","A framework I teach my students on Day 1 — you can use it today","The [topic] skill most people learn backwards — and the right order","Quick lesson: how to [skill] in 5 minutes"], hook:"The best preview of what I teach is just... actually teaching you something.", cta:"Follow for free lessons from inside [course/program]. More coming weekly." },
+  { name:"Student Outcomes", desc:"Show what your students have done with what they learned. Outcome content is the primary conversion driver for courses.", ideas:["Student went from [before] to [after] in [timeframe] — here's their story","The project a student built in week 3 of [course]","What my students say surprised them most about [program]","A year later: where are [course] students now?","The result this student got that neither of us expected"], hook:"The measure of a good course is what students do after they finish it.", cta:"Apply to [course] now. Next cohort starts [date]." },
+  { name:"Learning Philosophy", desc:"Share your approach to teaching and learning. This builds a personal connection that course platforms and competitors can't replicate.", ideas:["Why I built [course] differently from every other program on [topic]","The learning principle behind everything I teach","What I think is broken about how [topic] is usually taught","Why I don't believe in [popular teaching method] and what I do instead","What my best students have in common — it's not what you'd expect"], hook:"There are a lot of courses on [topic]. Here's why I built mine the way I did.", cta:"Follow to see a different approach to learning [topic]." },
+  { name:"Industry & Skills Context", desc:"Help your audience understand why the skills you teach matter right now — in the job market, in their career, in the world.", ideas:["The [skill] gap that employers keep complaining about — and how to close it","What [skill] looks like on a resume vs what it looks like in practice","Why [topic] is more relevant now than it's ever been","What hiring managers look for that most courses don't teach","Where [industry] is going — and the skills that will matter in 3 years"], hook:"[Skill] isn't optional anymore. It's the baseline. Here's what that means for you.", cta:"Get ahead of the curve. [Course] enrollment is open now." },
+  { name:"Behind The Curriculum", desc:"Show how you build your courses, why you make the decisions you do, and what goes into a quality learning experience.", ideas:["How I design a curriculum — and why most course creators skip this step","The feedback from students that completely changed my [course] module","What I cut from [course] and why — it made it better","How I test what I teach before it goes in the curriculum","Why [course] has [unusual structure/feature] — the reason behind the design"], hook:"A great course is built backwards — from the outcome, not the content.", cta:"Follow to see how I build [course] — and what's coming next." }
+],
+
+// ── NONPROFIT ────────────────────────────────
+nonprofit_grow: [
+  { name:"Mission Storytelling", desc:"Bring your mission to life through specific stories, moments, and people. Abstraction kills nonprofit content. Specificity moves people.", ideas:["One story that shows exactly why we exist","The moment that reminded our team why this work matters","A day in the life of someone we serve — with their permission","What [cause] looks like on a Tuesday (not just at events)","The detail most people don't know about [cause] that changes how they see it"], hook:"[Cause] isn't just an issue. For [person/community], it's Tuesday.", cta:"Follow [organization] to see the real work behind the mission." },
+  { name:"Impact Numbers & Reports", desc:"Translate your outcomes into content. Show your community what their support has actually done.", ideas:["By the numbers: what [organization] accomplished in [timeframe]","[X] people. [Y] days. Here's what changed.","The metric we're most proud of — and why we track it","How [donation amount] creates [specific outcome]","One year of [program]: here's the full picture"], hook:"You've heard the mission. Here's what it's actually accomplished.", cta:"See our full impact report at [link]. Then share it." },
+  { name:"Community & Volunteer Stories", desc:"Celebrate the humans involved in your mission — the volunteers, donors, staff, and people you serve.", ideas:["Volunteer spotlight: meet [name] and what they do every [day/week]","The donor who started giving $10 and what they've supported over 5 years","What our team's 'why' looks like — one per person, all month","A thank-you post that goes beyond a caption","What it feels like to volunteer with [organization] for the first time"], hook:"[Organization] is built by people who chose to show up. Meet one of them.", cta:"Volunteer or donate at [link]. Every action matters." },
+  { name:"Cause Education", desc:"Teach your audience what they need to understand to care more deeply about your mission.", ideas:["What most people get wrong about [cause]","The statistic behind [cause] that stopped us in our tracks","Why [cause] is harder to solve than most people assume","The policy change that would make the biggest difference for [cause]","What [cause] looks like in [city] specifically — local context matters"], hook:"Before you can care about [cause] the right way, you need to understand it clearly.", cta:"Follow [org] for the context behind the cause." },
+  { name:"Action & Advocacy", desc:"Make it easy for your audience to act. Content that provides a clear next step outperforms awareness content every time.", ideas:["3 things you can do for [cause] today that cost nothing","How to talk to someone who doesn't understand [cause] yet","The legislation that could change [cause] — and who to contact","[Month] is [awareness month]: here's how to actually do something","The one action our most engaged supporters take most often"], hook:"Caring about [cause] means nothing if it stops there. Here's what to do next.", cta:"Take action at [link]. Share this with someone who should know." }
+],
+
+// ── LOCAL BUSINESS ────────────────────────────
+localbiz_grow: [
+  { name:"Local Expertise & Context", desc:"Be the most useful local expert in your space. Hyper-local content earns hyper-local audiences and referrals.", ideas:["The [neighborhood] spots we recommend to our own customers","What [local event/season] means for [your business category]","Why [city] customers are different from national trends — and what we do about it","The [local thing] that inspired something we do at [business]","Our take on what's happening in [local area] right now"], hook:"Nobody knows [city] like we do. Here's what we're seeing.", cta:"Follow [business] — we're as local as it gets." },
+  { name:"Behind The Business", desc:"Show your team, your space, your process. Local businesses win when people feel like they already know you before they walk in.", ideas:["Meet [team member] — what they do here and why they love it","A day in [business] before we open the doors","How we prep for [busy season] — the real version","What it actually took to open [business] in [city]","The decision we made about [business practice] that surprised people"], hook:"You've probably walked past [business]. Here's who we actually are.", cta:"Come visit us at [address]. We're here [hours]." },
+  { name:"Customer Love", desc:"Celebrate your regulars, your reviews, and the community that keeps you open. Community recognition drives more community.", ideas:["Customer of the month: [name] has been coming since [year]","The review that made our whole team stop what they were doing","A thank-you post to our neighborhood for [milestone]","What a local regular means to a small business — honestly","The community event we hosted and what it meant to us"], hook:"Small businesses run on regulars. Here's a thank-you to ours.", cta:"Leave us a review if we've earned it. It matters more than you know." },
+  { name:"Educational & Service Content", desc:"Teach your audience something relevant to your category. Knowledgeable local businesses earn trust faster than flashy ones.", ideas:["What to look for when choosing a [business category] in [city]","The question you should always ask before hiring a [service type]","How to tell quality [product/service] from the generic version","Why [common misconception about your category] isn't quite right","What we've learned after [X] years serving [city]"], hook:"We've been in [business category] long enough to know what actually matters.", cta:"Questions about [service/product]? DM us or stop in anytime." },
+  { name:"Events & Promotions", desc:"Drive foot traffic and community engagement with timely, specific, and local content.", ideas:["[Event] at [business] on [date] — here's what to expect","We're doing [special offer] this week only — here's the deal","Celebrating [local event] with [something special] at [business]","Why we [host/participate in] [local thing] every year","[Limited time thing] is back — and it won't last long"], hook:"Something's happening at [business] and you don't want to miss it.", cta:"See you at [location] on [date]. Bring a friend." }
+],
+
+// ── ENTERTAINMENT / MEDIA ─────────────────────
+entertainment_grow: [
+  { name:"Content Creation Craft", desc:"Pull back the curtain on how you make your content. Creators who teach the craft grow audiences of both fans and future creators.", ideas:["How I shot this video with no crew and a $300 setup","The editing technique I use for every single transition","My scripting process before I hit record — step by step","The one lighting change that made everything look more professional","What I got wrong about audio in my first year (and how I fixed it)"], hook:"You can see the final product. Here's how I actually made it.", cta:"Follow for more behind-the-scenes on what goes into [content type]." },
+  { name:"Creator POV & Opinions", desc:"Say something. Creators who share genuine opinions on their space build fiercely loyal audiences.", ideas:["The content trend I'm tired of and why I'm not doing it","What makes [genre/format] actually good — my honest criteria","The creator I'm watching right now and why they deserve more attention","Why [platform] is changing — and what I'm doing about it","My honest take on [industry debate] that everyone has an opinion on"], hook:"Neutral content is forgettable content. Here's where I actually stand.", cta:"Follow if you want opinions that aren't safe and boring." },
+  { name:"Fan Engagement Content", desc:"Build the relationship with your audience, not just the viewership. Personal connection is what separates loyal fans from passive viewers.", ideas:["Q&A: answering the questions my followers keep asking","Reacting to your comments from my last post — the good and the bad","The DM that made me think differently about my content","What my community thinks about [topic] — I asked and here's what you said","Fan spotlight: the comment/post/message that got to me this week"], hook:"The reason I keep making this is because of you. Literally.", cta:"Drop a question in the comments. I read every one." },
+  { name:"The Creator Business", desc:"Be transparent about the business side of content creation. This content performs extremely well with both fans and aspiring creators.", ideas:["How I actually make money as a creator (full breakdown)","What brand deals look like from my side of the conversation","The month I almost quit — what happened and what kept me going","What my content schedule actually looks like vs what people assume","How I decide what to make next — the honest process"], hook:"Being a creator is a business. Here's mine.", cta:"Follow for the content industry breakdown nobody else is giving you." },
+  { name:"Pop Culture & Reaction Content", desc:"React to, analyze, and contextualize what's happening in culture right now. Timely takes drive discovery.", ideas:["My take on [trending entertainment thing] — and I have thoughts","What [thing everyone's talking about] got right and what it missed","The [show/film/album] that nobody's talking about enough right now","Why [cultural moment] matters more than it looks like","Ranking [cultural things] — my definitive, possibly unhinged list"], hook:"Everyone's talking about [thing]. Here's the take you actually needed.", cta:"Follow for cultural commentary with an actual perspective." }
+]
+};
+
+// Fallback pillars when industry+goal combo not found
+function getFallback(industry, goal, inputs) {
+  const genericByGoal = {
+    grow: [
+      { name:"Behind The Scenes", desc:`Pull the curtain back on how ${inputs.brand} works. Audiences follow people and brands who show the real process.`, ideas:[`A day running ${inputs.brand}`,`The decision behind ${inputs.offer} that surprised us`,`What ${inputs.brand} looks like before it's polished`,`The team/person behind ${inputs.brand}`,`Why we do things differently in ${inputs.industry}`], hook:`Most ${inputs.industry} brands only show you the highlight reel.`, cta:`Follow ${inputs.brand} for the real version.` },
+      { name:"Education & Value", desc:`Teach ${inputs.audience} something genuinely useful every week. Value-first content builds loyal audiences faster than anything else.`, ideas:[`The ${inputs.industry} mistake ${inputs.audience} keep making`,`How to get more out of ${inputs.offer}`,`What most people misunderstand about ${inputs.industry}`,`3 things ${inputs.audience} should know before ${inputs.offer}`,`The question I get asked most — answered properly`], hook:`${inputs.audience} deserve better information about ${inputs.industry}.`, cta:`Follow for real, useful content — no fluff.` },
+      { name:"Hot Takes & POV", desc:`Say something real. Generic accounts are invisible. Bold, specific opinions get remembered and shared.`, ideas:[`The ${inputs.industry} advice I'm tired of seeing`,`Unpopular opinion about ${inputs.offer}`,`What everyone gets wrong about ${inputs.industry}`,`The trend in ${inputs.industry} I think is overhyped`,`My honest take on where ${inputs.industry} is headed`], hook:`Most ${inputs.industry} content sounds the same. Here's a different take.`, cta:`Follow if you want ${inputs.industry} content with an actual perspective.` },
+      { name:"Community & Stories", desc:`Build belonging. Feature your audience, celebrate wins, and make people feel seen. Community is the moat.`, ideas:[`A win from someone in our community worth celebrating`,`The DM that made our week`,`Who our ${inputs.audience} actually are — real stories`,`What ${inputs.audience} have in common (it's not what you think)`,`Shoutout to every ${inputs.audience} doing the work right now`], hook:`${inputs.brand} isn't just content. It's a community.`, cta:`Tell us your story in the comments. We want to hear it.` },
+      { name:"Progress & Milestones", desc:`Document your journey — the wins, the setbacks, the lessons. Progress content builds parasocial trust faster than polished marketing.`, ideas:[`What ${inputs.brand} looked like 1 year ago vs today`,`A mistake we made and what it taught us`,`The milestone we just hit — and what it took`,`What we're working on right now (and why it's hard)`,`The decision that changed everything for ${inputs.brand}`], hook:`The best brands show you where they started and how far they've come.`, cta:`Follow ${inputs.brand} to see where we go next.` }
+    ],
+    sales: [
+      { name:"Problem Clarity", desc:`Name the exact pain ${inputs.offer} solves. Make ${inputs.audience} feel seen before you mention your solution.`, ideas:[`The real reason ${inputs.audience} struggle with ${inputs.industry}`,`What happens when ${inputs.audience} keep doing ${inputs.industry} without a system`,`Signs ${inputs.audience} are ready for ${inputs.offer}`,`The cost of not solving this problem`,`What ${inputs.audience} tell us they tried before ${inputs.offer}`], hook:`If you're ${inputs.audience} dealing with [problem], this is for you.`, cta:`DM us or visit the link in bio to learn more.` },
+      { name:"Offer Breakdown", desc:`Explain ${inputs.offer} with specificity. Who it's for, what's included, what changes. Vague offers don't convert.`, ideas:[`What's inside ${inputs.offer} — the full breakdown`,`Who ${inputs.offer} is built for (and who it's not)`,`How ${inputs.offer} works from start to finish`,`The difference between ${inputs.offer} and everything else in ${inputs.industry}`,`FAQ about ${inputs.offer} — the real questions answered`], hook:`Here's exactly what you get with ${inputs.offer} — no surprises.`, cta:`Full details at the link in bio. Questions? DM us.` },
+      { name:"Social Proof", desc:`Let results, reviews, and real customers do the selling. Proof converts better than copy.`, ideas:[`A customer result we're proud of — with the full story`,`What ${inputs.audience} say after 30 days with ${inputs.offer}`,`The review that surprised even us`,`Before & after: how ${inputs.offer} changed things for a real customer`,`X customers in — here's what we're hearing`], hook:`Don't take our word for it. Here's what ${inputs.audience} say.`, cta:`Ready to add your name to this list? Link in bio.` },
+      { name:"Objection Handling", desc:`Meet your audience where their doubts live and address them honestly.`, ideas:[`"Is ${inputs.offer} right for me?" — honest answer`,`The hesitation we hear most often (and why it makes sense)`,`What makes ${inputs.offer} worth it, even if you've tried other things`,`For ${inputs.audience} who aren't sure they're ready`,`Why now is actually a better time than waiting`], hook:`The reason you haven't bought yet is probably one of these things.`, cta:`Still have questions? DM us. We'll be straight with you.` },
+      { name:"Your Story & Credibility", desc:`Show who's behind ${inputs.brand} and why they're qualified to help ${inputs.audience}.`, ideas:[`Why we built ${inputs.offer}`,`What qualifies us to help ${inputs.audience} with ${inputs.industry}`,`The mistake that led to building ${inputs.brand}`,`What we've learned after serving ${inputs.audience}`,`Our values — and how they show up in ${inputs.offer}`], hook:`There are options in ${inputs.industry}. Here's why ${inputs.audience} choose us.`, cta:`Follow ${inputs.brand} — and reach out when you're ready.` }
+    ],
+    event: [
+      { name:"Why Attend", desc:`Make the case for ${inputs.offer} in a way that clearly connects to what ${inputs.audience} care about.`, ideas:[`Who ${inputs.offer} is really for`,`What attendees will walk away with`,`Why this event exists now`,`The problem this event helps solve`,`What makes this event different from a normal promo`], hook:`If you are ${inputs.audience}, this is why ${inputs.offer} is worth your time.`, cta:`Save your spot or share this with someone who should come.` },
+      { name:"What To Expect", desc:`Remove uncertainty by showing the schedule, vibe, format, and experience before people arrive.`, ideas:[`A simple walkthrough of what happens at ${inputs.offer}`,`What to bring, where to go, and what not to stress about`,`The first 15 minutes of the event explained`,`Behind the scenes of event prep`,`What attendees always ask before they show up`], hook:`Thinking about coming to ${inputs.offer}? Here is exactly what to expect.`, cta:`Send this to your plus-one and make the plan.` },
+      { name:"People & Proof", desc:`Use speakers, hosts, partners, past attendees, or community stories to make the event feel credible and human.`, ideas:[`Meet the person behind ${inputs.offer}`,`A past attendee/customer story worth sharing`,`Partner or sponsor spotlight with a real reason they are involved`,`Why our team is excited about this event`,`The community this event is bringing together`], hook:`Events are better when you know who is behind them.`, cta:`Tag someone who should be in the room.` },
+      { name:"Countdown & Urgency", desc:`Create momentum with useful reminders rather than repetitive 'tickets available' posts.`, ideas:[`7 days out: here is what to know`,`3 reasons to register before Friday`,`Last call: what you will miss if you skip it`,`The schedule highlight we are most excited about`,`The practical reminder post: time, place, link, parking, details`], hook:`Quick reminder: ${inputs.offer} is coming up, and this is the post with the details.`, cta:`Register today before the final reminder becomes the awkward one.` },
+      { name:"Live & Follow-Up Content", desc:`Plan content before, during, and after the event so momentum does not die when the doors close.`, ideas:[`Best moments from ${inputs.offer}`,`What attendees said afterward`,`Photo recap with one useful takeaway`,`The lesson from this event we are carrying forward`,`Missed it? Here is the recap and what comes next`], hook:`The event happened. Here is what people missed — and what comes next.`, cta:`Follow for the recap and the next date.` }
+    ]
+  };
+  return genericByGoal[goal] || genericByGoal.grow;
+}
+
+const SERIES = {
+  grow: [
+    { name:"Weekly Insight Drop", desc:"Every week, one specific insight from your world. Keep it concrete, keep it useful. Over time it builds a reputation for signal over noise." },
+    { name:"Myth vs. Reality", desc:"Monthly myth-busting post targeted at your audience's most common misconceptions. Name the myth, kill it, offer the truth." },
+    { name:"Community Spotlight", desc:"Regular feature on a real person from your community — customer, follower, or collaborator. Human content builds human loyalty." }
+  ],
+  sales: [
+    { name:"Client Story of the Month", desc:"Feature one real client outcome every month. The before, the work, the result. Let outcomes do the selling." },
+    { name:"Objection of the Week", desc:"Pick one real objection you hear and address it with care and specificity. Stack these up and you'll have answered every hesitation your audience has." },
+    { name:"Value Stack Breakdown", desc:"Monthly breakdown of everything inside your offer. Reinforce perceived value without discounting." }
+  ],
+  trust: [
+    { name:"Learning in Public", desc:"Weekly update on something you're actively figuring out. Show the messy middle, not just the polished result." },
+    { name:"Process Deep Dive", desc:"Every two weeks, document the exact process behind something you do. Real steps, real decisions, real trade-offs." },
+    { name:"Transparency Report", desc:"Monthly real numbers post — what happened, what worked, what didn't. Data builds credibility faster than any testimonial." }
+  ],
+  educate: [
+    { name:"101 → 301 Series", desc:"Build a curriculum from beginner to advanced on your core topic. Link each post forward. Audiences binge structured series." },
+    { name:"Myth of the Month", desc:"Monthly explainer that kills one widely-held misconception in your space. Educational and deeply shareable." },
+    { name:"Tool Teardown", desc:"Biweekly breakdown of a relevant tool — what it does, who it's for, honest verdict. Curation is an underrated skill." }
+  ],
+  hired: [
+    { name:"Work in Progress", desc:"Document a real project across multiple posts. Show your thinking, not just the output." },
+    { name:"Skills Unlocked", desc:"Weekly post on one specific skill — what it is, how you apply it, proof it works. Builds a portfolio of expertise." },
+    { name:"Industry Read of the Week", desc:"Share and react to one article or trend each week. Positions you as informed and thoughtful." }
+  ],
+  event: [
+    { name:"Road to the Event", desc:"A short countdown series that reveals why the event matters, who it is for, and what attendees can expect without making every post sound like a flyer." },
+    { name:"Speaker / Feature Spotlight", desc:"Highlight one person, product, activity, or reason to attend at a time. Specific hooks beat generic announcements." },
+    { name:"Last Call Logistics", desc:"A practical series answering time, place, cost, parking, schedule, and what-to-bring questions so people feel ready to show up." }
+  ],
+  launch: [
+    { name:"Build Log", desc:"Weekly documentation of building your product. What you built, what you changed, what nearly broke." },
+    { name:"Founding Story Arc", desc:"Multi-part narrative from idea to launch. Told episodically over several weeks." },
+    { name:"Beta Diaries", desc:"Share early user stories as they come in. Real reactions, real moments, raw proof that it works." }
+  ]
+};
+
+const HOOKS = {
+  bold: ["Stop doing this in {industry}. It's costing you.", "The {industry} advice everyone repeats that is actually wrong.", "Nobody in {industry} wants to say this out loud.", "Here is the take that will get me unfollowed:", "If you are doing {offer}, you need to hear this first."],
+  playful: ["Okay but why does nobody talk about this in {industry}??", "This is unhinged but hear me out...", "POV: you finally figured out {industry}", "Friendly reminder that this exists and it is completely free.", "Hot take incoming and I am not sorry at all."],
+  expert: ["After years working in {industry}, here is what I know with confidence:", "The research on this is clearer than most people realize.", "A framework I have used across dozens of {audience}: it works.", "Here is what actually happens in {industry} — not what the courses say.", "If you only take one thing from this:"],
+  warm: ["I have been wanting to share this for a while now.", "Can we be honest for a second about {industry}?", "Something I wish someone had told me earlier:", "This community keeps teaching me things. Here is what I mean.", "You are not behind. You are just human. Let me explain."],
+  edgy: ["Everyone is wrong about this in {industry}. Here is proof.", "I am about to upset some people and that is fine.", "This is what {industry} does not want {audience} to know.", "Hard truth: the popular {industry} advice is keeping {audience} stuck.", "Controversial? Maybe. But someone had to say it."],
+  professional: ["Sharing a framework that consistently drives results for {audience}:", "Based on our experience across {industry}, here is what we have found:", "A strategic insight for {audience} worth bookmarking:", "The data does not lie: here is what matters in {industry}.", "For {audience} making decisions in {industry}: this is worth your time."]
+};
+
+const RHYTHM = { Beginner: '2–3x per week', Intermediate: '4–5x per week', Advanced: 'Daily + supplementary content' };
+
+const QUICK_WINS = {
+  fitness_grow: "Post a real photo from your last workout — no filter, no setup. Caption it with one honest sentence about where you're at in your fitness journey. Authenticity outperforms aesthetic every time.",
+  fitness_sales: "Share a 3-sentence client story: the problem they came to you with, what changed, and what they said to you after. End with 'DM me READY if this sounds familiar.'",
+  fitness_trust: "Post your own current fitness goal — not a client's, yours. Be specific about where you are and where you're going. Coaches who show their own work earn trust faster than any credential.",
+  saas_grow: "Share one thing you learned from your last user interview or support ticket that changed how you think about your product. Be specific. Founders and operators love content that shows real product thinking.",
+  saas_sales: "Write a 3-line business case for your product: the problem, what it costs companies to ignore it, and what your product does about it. No features — just outcome language.",
+  saas_trust: "Share something you got wrong early in building your product, and specifically what you changed because of it. Intellectual honesty is the fastest trust-builder in B2B.",
+  realestate_grow: "Post the actual sold price of a home that recently closed in your market — not Zillow's estimate — and what made it go for that number. Hyper-local data earns hyper-local followers.",
+  realestate_sales: "Create a '3 things sellers in [your market] are getting wrong right now' post. Specific, actionable, local. This one gets saved and sent to friends constantly.",
+  realestate_trust: "Share a deal that almost fell apart and what you did to save it. Don't polish it. The messier the story and more specific the solution, the more trust it builds.",
+  coaching_grow: "Give away one piece of genuinely useful content from inside your coaching — a framework, a question you ask clients, a mindset shift. If it's useful enough to put in a program, it's useful enough to post.",
+  coaching_sales: "Describe your ideal client in 4 sentences: where they are, what they've already tried, what's actually blocking them, and where they want to be. The right person will read it and DM you.",
+  coaching_trust: "Post about a client breakthrough this week — with their permission, anonymized if needed. Not the result — the moment. What shifted, what they said, what it meant.",
+  food_grow: "Film a 30-second process video of the most visually satisfying part of making your most popular item. No talking, no voiceover — just the sound and the movement. This format consistently outperforms all other food content.",
+  food_sales: "Share your most popular item right now with three specific sensory details: texture, smell, and what it pairs with. Then add the link to order. Sensory-rich food content converts.",
+  creative_grow: "Show a before/after of a project you finished recently — the rough first version and the final delivery. Add 2 sentences about the key creative decision that changed everything.",
+  creative_sales: "Post a project spotlight: the brief you received, the challenge you faced, and the outcome you delivered. Use the client's industry so the right buyer sees themselves in the story.",
+  ecommerce_grow: "Post a real UGC photo from a customer — with permission — and in the caption, share what they said about the product. No polish. Real people, real products, real words.",
+  ecommerce_sales: "Create a 'what you get for $[your price]' post. Break it down completely — every detail, every benefit. Specificity kills sticker shock and builds confidence.",
+  finance_grow: "Break down one financial concept that most of your audience is confused about — in plain language, no jargon. The simpler and more useful, the better the save rate.",
+  education_grow: "Share a lesson preview — one real concept from inside your course or program. Make it complete and genuinely useful. The best marketing for a course is the actual teaching.",
+  nonprofit_grow: "Tell one specific story about one specific person your organization has helped — with their permission. Name, context, what changed. Specificity is what makes mission content move people.",
+  localbiz_grow: "Post a 'day before we open' photo or video — your team getting ready, the space being prepped. Add one sentence about what you love about your neighborhood. Local and human always wins.",
+  entertainment_grow: "Share your actual working setup right now — desk, gear, whatever you use to make your content. Add what you're currently working on. Creators who show their process attract loyal fans."
+};
+
+function getQuickWin(industry, goal, inputs) {
+  const key = `${industry}_${goal}`;
+  if(QUICK_WINS[key]) return QUICK_WINS[key];
+  const fallbacks = {
+    grow: `Post one honest, specific insight from your work in ${inputs.industry} this week. Not a tip — a real observation. Something ${inputs.audience} rarely hear from anyone in your space.`,
+    sales: `Write three sentences about ${inputs.offer}: the problem it solves, who it's for, and one specific outcome a real customer got. Then add your contact or link. This format drives more DMs than any promotional post.`,
+    trust: `Share something you got wrong recently in ${inputs.industry} and specifically what you changed because of it. Honest, specific, and humble content is the fastest trust-builder there is.`,
+    educate: `Teach one small, specific, genuinely useful thing to ${inputs.audience} about ${inputs.industry}. Make it complete — not a teaser. The more useful your free content, the more they trust your paid offer.`,
+    hired: `Post a breakdown of a recent project: the brief, your process, and the outcome. Show your actual thinking, not just the final product. This is the content that lands interviews.`,
+    launch: `Share the 'why' behind ${inputs.offer} in 3-5 sentences. No features, no specs. Just the problem it solves, who it's for, and why you cared enough to build it.`,
+    event: `Post the clearest possible invite for ${inputs.offer}: who should come, what they will get, when it happens, and why it is worth showing up. Then answer one practical question people always have before attending.`
+  };
+  return fallbacks[goal] || fallbacks.grow;
+}
+
+function fillHook(hook, inputs) {
+  return hook.replace(/{industry}/g, inputs.industry).replace(/{audience}/g, inputs.audience).replace(/{offer}/g, inputs.offer).replace(/{brand}/g, inputs.brand);
+}
+
+function getPillars(industry, goal) {
+  const key = `${industry}_${goal}`;
+  return LIBRARY[key] || null;
+}
+
+function getHooks(tone, count) {
+  const pool = HOOKS[tone] || HOOKS.bold;
+  return pool.slice(0, count);
+}
+
+let currentInputs = {};
+
+function getSelected(id) {
+  return [...document.querySelectorAll(`#${id} .chip.selected`)].map(c => c.dataset.val);
+}
+
+function generate(toneOverride) {
+  const brand = document.getElementById('f-brand').value.trim() || 'Your Brand';
+  const industry = document.getElementById('f-industry').value;
+  const audience = document.getElementById('f-audience').value.trim() || 'your audience';
+  const offer = document.getElementById('f-offer').value.trim() || 'your offer';
+  const tone = toneOverride || document.getElementById('f-tone').value || 'bold';
+  const goal = document.getElementById('f-goal').value || 'grow';
+  const platforms = getSelected('platforms');
+  const comfort = getSelected('comfort')[0] || 'Beginner';
+
+  if(!industry) { alert('Please select your industry category.'); return; }
+  if(!goal) { alert('Please select your main goal.'); return; }
+
+  currentInputs = { brand, industry, audience, offer, tone, goal, platforms, comfort };
+  showPage('page-loading');
+  document.getElementById('load-bar').style.width = '0%';
+
+  const steps = ['Detecting your industry...','Matching goal + industry combo...','Pulling specific pillar templates...','Generating hooks for your tone...','Finalizing strategy...'];
+  const bar = document.getElementById('load-bar');
+  const label = document.getElementById('load-step');
+  let i = 0;
+  const iv = setInterval(() => {
+    bar.style.width = ((i+1)*20) + '%';
+    label.textContent = steps[i] || 'Almost ready...';
+    i++;
+    if(i >= 5) { clearInterval(iv); setTimeout(() => buildResults(currentInputs), 200); }
+  }, 300);
+}
+
+function buildResults(inp) {
+  let pillars = getPillars(inp.industry, inp.goal);
+  const usedFallback = !pillars;
+  if(!pillars) pillars = getFallback(inp.industry, inp.goal, inp);
+
+  const series = SERIES[inp.goal] || SERIES.grow;
+  const hooks = getHooks(inp.tone, 5);
+  const rhythm = RHYTHM[inp.comfort] || '3x per week';
+  const quickWin = getQuickWin(inp.industry, inp.goal, inp);
+
+  // Best platform logic
+  const PLAT_GOAL = { LinkedIn:['trust','educate','hired'], Instagram:['grow','sales','launch'], TikTok:['grow','educate','launch'], Facebook:['trust','sales'], X:['grow','educate','hired'], 'YouTube Shorts':['educate','grow','launch'] };
+  const bestPlats = (inp.platforms || []).filter(p => PLAT_GOAL[p] && PLAT_GOAL[p].includes(inp.goal));
+  const platDisplay = bestPlats.length ? bestPlats.slice(0,3) : (inp.platforms || []).slice(0,2);
+
+  let html = `<div class="share-card"><div><h3>Help another overworked business owner.</h3><p>Share the free snack machine with someone who needs content ideas but does not need an agency invoice jump scare.</p></div><div class="share-actions"><button class="btn-sm" onclick="copyShareLink()">Copy Link</button><button class="btn-sm" onclick="shareLinkedIn()">LinkedIn</button><button class="btn-sm fuchsia" onclick="shareX()">X / Twitter</button></div></div><div class="quick-win-bar"><div class="qw-label">Quick Win — Post This Today</div><div class="qw-text">${quickWin}</div></div>`;
+
+  pillars.forEach((p, i) => {
+    const hook = fillHook(hooks[i] || hooks[0], inp);
+    const ideas = p.ideas.map(id => `<li>${id}</li>`).join('');
+    const platTags = platDisplay.map(pl => `<span class="platform-tag">${pl}</span>`).join('');
+
+    html += `<div class="pillar-card c${i}">
+      <div class="pillar-num">Pillar ${i+1} of ${pillars.length}</div>
+      <div class="pillar-name">${p.name}</div>
+      <div class="pillar-desc">${p.desc}</div>
+      <div class="section-lbl">Post Ideas</div>
+      <ul class="idea-list">${ideas}</ul>
+      <div class="section-lbl">Hook for This Pillar</div>
+      <div class="hook-box">"${hook}"</div>
+      <div class="section-lbl">CTA</div>
+      <div style="font-size:12px;font-weight:700;color:#444;margin-bottom:8px;">${p.cta}</div>
+      <div class="meta-row">${platTags}<span class="rhythm-tag">Rhythm: ${rhythm}</span></div>
+      <button class="btn-sm" style="margin-top:10px;" onclick="copyPillar(${i})">Copy Pillar ${i+1}</button>
+    </div>`;
+  });
+
+  html += `<div class="series-wrap"><div class="s-label">3 Repeatable Series Ideas for ${inp.brand}</div>`;
+  series.forEach(s => {
+    html += `<div class="series-card"><div class="s-name">${s.name}</div><div class="s-desc">${s.desc}</div></div>`;
+  });
+  html += '</div>';
+  html += `<div class="hire-card"><div class="h-label">Need the full meal?</div><h3>This was the snack. Ben does the strategy.</h3><p>If this helped you get unstuck, imagine what happens when a human strategist builds the positioning, campaign system, and social plan with you.</p><a href="https://bencampbell.netlify.app" target="_blank" rel="noopener">Hire / stalk Ben professionally ↗</a></div>`;
+
+  html += `<div class="buffer-bento-card">
+    <div class="b-inner">
+      <img src="buffer-logo.svg" alt="Buffer" style="width:110px;height:auto;margin-bottom:6px;display:block;" />
+      <span class="buffer-bento-label">Next step: schedule it</span>
+      <h3>Your strategy is set. Now post it consistently.</h3>
+      <p>Buffer is the scheduling tool Ben actually uses. Plan your content calendar, schedule posts across every platform, and stop letting "I’ll post it later" kill your momentum.</p>
+      <ul class="buffer-bento-pts">
+        <li>Instagram, LinkedIn, TikTok, Facebook, X</li>
+        <li>Visual content calendar</li>
+        <li>Free plan available</li>
+        <li>Small-team friendly</li>
+      </ul>
+    </div>
+    <div class="buffer-bento-cta">
+      <img src="buffer-product.png" alt="Buffer scheduling calendar" style="width:160px;height:auto;border:2px solid rgba(176,236,156,.2);margin-bottom:8px;" />
+      <a class="buffer-bento-link" href="https://join.buffer.com/ben-campbell" target="_blank" rel="noopener sponsored">Try Buffer Free ↗</a>
+      <span class="buffer-bento-disc">Affiliate link — I earn a commission if you sign up. I only recommend tools I actually use.</span>
+    </div>
+  </div>`;
+
+  if(usedFallback) {
+    html += `<div style="grid-column:1/-1;background:#fffbe6;border:2px dashed #facc15;padding:10px 14px;font-size:11px;font-weight:700;color:#444;">Note: We don't have a specific template set for ${inp.industry} + ${inp.goal} yet. The pillars above are goal-matched and personalized to your inputs, but not industry-specific.</div>`;
+  }
+
+  window._stratData = { pillars, hooks, inp, series, quickWin };
+  try { localStorage.setItem('postiqLiteLatestInputs', JSON.stringify(inp)); } catch(e) {}
+  document.getElementById('result-title').textContent = inp.brand + ' Strategy';
+  const leadBrand = document.getElementById('leadGeneratedBrand');
+  if (leadBrand) leadBrand.value = inp.brand;
+  document.getElementById('bento-grid').innerHTML = html;
+  showPage('page-results');
+}
+
+function copyPillar(idx) {
+  if(!window._stratData) return;
+  const { pillars, hooks, inp } = window._stratData;
+  const p = pillars[idx];
+  const hook = fillHook(hooks[idx] || hooks[0], inp);
+  const ideas = p.ideas.map(id => '• ' + id).join('\n');
+  const text = `PILLAR ${idx+1}: ${p.name}\n\n${p.desc}\n\nPOST IDEAS:\n${ideas}\n\nHOOK: "${hook}"\n\nCTA: ${p.cta}`;
+  navigator.clipboard.writeText(text).then(() => showToast('Pillar copied!'));
+}
+
+function copyFull() {
+  if(!window._stratData) return;
+  const { pillars, hooks, inp, series, quickWin } = window._stratData;
+  let out = `${inp.brand.toUpperCase()} CONTENT STRATEGY\nIndustry: ${inp.industry} | Goal: ${inp.goal} | Tone: ${inp.tone}\nGenerated by Strategy Snack Machine — a free content tool by Ben Campbell | https://bencampbell.netlify.app\n\nQUICK WIN:\n${quickWin}\n\n`;
+  pillars.forEach((p, i) => {
+    out += `\nPILLAR ${i+1}: ${p.name}\n${'─'.repeat(40)}\n${p.desc}\n\nPOST IDEAS:\n`;
+    p.ideas.forEach(id => out += `• ${id}\n`);
+    out += `\nHOOK: "${fillHook(hooks[i]||hooks[0], inp)}"\nCTA: ${p.cta}\n`;
+  });
+  out += '\n\nREPEATABLE SERIES:\n';
+  series.forEach(s => out += `\n${s.name}\n${s.desc}\n`);
+  navigator.clipboard.writeText(out).then(() => showToast('Full strategy copied!'));
+}
+
+function downloadTxt() {
+  if(!window._stratData) return;
+  const { pillars, hooks, inp, series, quickWin } = window._stratData;
+  let out = `${inp.brand.toUpperCase()} CONTENT STRATEGY\nIndustry: ${inp.industry} | Goal: ${inp.goal} | Tone: ${inp.tone}\nGenerated by Strategy Snack Machine — a free content tool by Ben Campbell | https://bencampbell.netlify.app\n${'═'.repeat(50)}\n\nQUICK WIN:\n${quickWin}\n`;
+  pillars.forEach((p, i) => {
+    out += `\n${'═'.repeat(50)}\nPILLAR ${i+1}: ${p.name}\n${'─'.repeat(40)}\n${p.desc}\n\nPOST IDEAS:\n`;
+    p.ideas.forEach(id => out += `• ${id}\n`);
+    out += `\nHOOK: "${fillHook(hooks[i]||hooks[0], inp)}"\nCTA: ${p.cta}\n`;
+  });
+  out += `\n${'═'.repeat(50)}\nREPEATABLE SERIES:\n`;
+  series.forEach(s => out += `\n${s.name}\n${s.desc}\n`);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([out], {type:'text/plain'}));
+  a.download = `${inp.brand.replace(/\s+/g,'_')}_strategy.txt`;
+  a.click();
+}
+
+function regen(tone) {
+  if(!currentInputs.brand) return;
+  currentInputs = { ...currentInputs, tone };
+  showPage('page-loading');
+  document.getElementById('load-bar').style.width = '0%';
+  let i = 0;
+  const bar = document.getElementById('load-bar');
+  const iv = setInterval(() => {
+    bar.style.width = ((i+1)*20) + '%';
+    i++;
+    if(i >= 5) { clearInterval(iv); setTimeout(() => buildResults(currentInputs), 200); }
+  }, 180);
+}
+
+
+function getShareUrl(){ return window.location.origin + window.location.pathname; }
+function getShareText(){ return 'I used Strategy Snack Machine to get content pillars, post ideas, hooks, CTAs, recurring series, and a quick-win post. Free strategy snack. Zero agency invoice.'; }
+function copyShareLink(){
+  navigator.clipboard.writeText(getShareUrl()).then(() => showToast('Share link copied!'));
+}
+function shareLinkedIn(){
+  const url = encodeURIComponent(getShareUrl());
+  window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}`, '_blank', 'noopener,noreferrer');
+}
+function shareX(){
+  const url = encodeURIComponent(getShareUrl());
+  const text = encodeURIComponent(getShareText());
+  window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, '_blank', 'noopener,noreferrer');
+}
+async function shareNative(){
+  const data = { title:'Strategy Snack Machine', text:getShareText(), url:getShareUrl() };
+  if(navigator.share){
+    try { await navigator.share(data); showToast('Shared!'); return; } catch(e) {}
+  }
+  copyShareLink();
+}
+function encodeFormData(form){
+  return new URLSearchParams(new FormData(form)).toString();
+}
+function setupLeadForm(){
+  const form = document.getElementById('leadForm');
+  if(!form) return;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"]');
+    const success = document.getElementById('leadSuccess');
+    if(btn) btn.textContent = 'Sending...';
+    try {
+      await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: encodeFormData(form)
+      });
+      if(success) success.classList.add('show');
+      showToast('Message sent!');
+      form.reset();
+    } catch(err) {
+      showToast('Form hiccup. Try again?');
+    } finally {
+      if(btn) btn.textContent = 'Send Ben the Bat Signal →';
+    }
+  });
+}
+
+
+function enterSnackMachine(){
+  try { localStorage.setItem('strategySnackIntroSeen','1'); } catch(e) {}
+  showPage('page-form');
+  setTimeout(() => document.getElementById('page-form')?.scrollIntoView({behavior:'smooth', block:'start'}), 40);
+}
+function setupStartScreen(){
+  try {
+    if(localStorage.getItem('strategySnackIntroSeen') === '1') showPage('page-form');
+  } catch(e) {}
+}
+
+function startOver() { showPage('page-form'); document.getElementById('load-bar').style.width = '0%'; }
+function showPage(id) { document.querySelectorAll('.page').forEach(p => p.classList.remove('active')); document.getElementById(id).classList.add('active'); }
+function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2000); }
+
+function restoreLatestNotice(){
+  try {
+    const saved = JSON.parse(localStorage.getItem('postiqLiteLatestInputs') || 'null');
+    if(!saved || !saved.brand) return;
+    const note = document.querySelector('.save-note');
+    if(note) note.innerHTML = `Latest saved strategy: <button class="btn-sm cyan" type="button" onclick="loadLatestStrategy()">Load ${saved.brand}</button>`;
+  } catch(e) {}
+}
+function loadLatestStrategy(){
+  try {
+    const saved = JSON.parse(localStorage.getItem('postiqLiteLatestInputs') || 'null');
+    if(!saved) return;
+    currentInputs = saved;
+    buildResults(saved);
+    showToast('Latest strategy loaded!');
+  } catch(e) {}
+}
+
+document.querySelectorAll('#platforms .chip').forEach(c => c.addEventListener('click', () => c.classList.toggle('selected')));
+document.querySelectorAll('#comfort .chip').forEach(c => c.addEventListener('click', () => {
+  document.querySelectorAll('#comfort .chip').forEach(x => x.classList.remove('selected'));
+  c.classList.add('selected');
+}));
+setupStartScreen();
+restoreLatestNotice();
+setupLeadForm();
+</script>
+
+</body>
+</html>
